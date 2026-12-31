@@ -1,0 +1,160 @@
+:root{--ink:#1d1d1b;--paper:#fdf6e3;--yellow:#ffd93d;--place:#2f9fe0;--food:#ff6b35;--red:#c9303a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);line-height:1.65;background:repeating-linear-gradient(45deg,#fff6d8 0 14px,#fdf0c8 14px 28px);
+  font-family:"Hiragino Maru Gothic ProN","Yu Gothic",YuGothic,Meiryo,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #0b5cad;outline-offset:2px}
+.proto{margin:0;padding:6px 12px;background:var(--ink);color:#fff;text-align:center;font-size:13px}
+
+/* 見出し */
+.hero{padding:20px 14px 22px;text-align:center;border-bottom:5px solid var(--ink);background:linear-gradient(#ff9f1c,#ff6b35 60%,#ff5a5f)}
+h1{margin:0;color:#fff;font-size:clamp(32px,9vw,48px);line-height:1.2;font-weight:900;transform:rotate(-1.4deg);
+  text-shadow:3px 3px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink)}
+.sub{display:inline-block;margin:10px 0 0;padding:4px 16px;background:var(--yellow);border:3px solid var(--ink);border-radius:99px;font-weight:800;font-size:14px}
+
+/* エリアと絞り込み */
+.areas,.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 0}
+.chip{min-height:44px;padding:6px 15px;background:#fff;border:3px solid var(--ink);border-radius:99px;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.chip[aria-pressed=true]{background:var(--yellow)}
+.areas .chip{border-radius:12px;box-shadow:none}
+.areas .chip[aria-pressed=true]{background:var(--ink);color:#fff}
+
+.where{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;padding:14px 10px 0}
+.where h2{margin:0;font-size:20px}
+.where button{min-height:44px;padding:4px 14px;background:#fff;border:3px solid var(--ink);border-radius:12px;font-weight:800;font-size:14px}
+
+/* 地図 */
+.mapscroll{max-width:1100px;margin:16px auto 0;overflow-x:auto;border-block:4px solid var(--ink)}
+.map{position:relative;width:calc(100% * var(--z,1));min-width:calc(780px * var(--z,1));aspect-ratio:1672/941}
+.map.japan{min-width:0;max-width:640px;margin:auto;background:#8fd6e8}
+.japan svg{display:block;width:100%;height:100%}
+.japan path{stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.japan .yet{fill:#fdf6e3}
+.japan .been{fill:#ff9f1c;stroke-width:3;cursor:pointer}
+.japan .been:hover{fill:var(--yellow)}
+.japan .inset{fill:none;stroke-width:3;stroke-dasharray:9 7}
+.japan .lead{fill:none;stroke-width:2.5;pointer-events:none}
+.japan text{font-size:25px;font-weight:900;text-anchor:middle;dominant-baseline:central;fill:var(--ink);stroke:#fff;stroke-width:6;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.count{width:fit-content;margin:8px auto 0;padding:3px 18px;background:var(--yellow);border:3px solid var(--ink);border-radius:99px;font-weight:800}
+.prefs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:0 auto;padding:4px 10px 0}
+.prefs .chip:disabled{cursor:default}
+.mapscroll:has(.japan){max-width:640px}
+.mapscroll:has(.japan)+.hint .swipe{display:none}
+.pin.below .label{position:absolute;top:100%}
+.pin.region .head{background:var(--yellow)}
+.pin.wait .head{background:#fff}
+.map img{display:block;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;padding:0;border:0;background:none}
+.pin:hover,.pin:focus-visible{z-index:2}
+.pin .label{padding:1px 8px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-size:12px;font-weight:800;white-space:nowrap}
+.pin .head{display:grid;place-items:center;width:44px;height:44px;margin-top:2px;border:3px solid var(--ink);border-radius:50%;font-size:21px;background:var(--place)}
+.pin::after{content:"";width:4px;height:9px;background:var(--ink)}
+.pin.food .head,.card.food .ic{background:var(--food)}
+.hint{margin:8px 12px;text-align:center;font-size:13px}
+@media (min-width:780px){.swipe{display:none}}
+
+/* 一覧 */
+.list{max-width:760px;margin:20px auto 0;padding:0 14px}
+.list h2{font-size:20px;margin:0 0 10px}
+.cards{display:grid;gap:12px}
+.card{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink)}
+.ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;font-size:21px;background:var(--place)}
+.txt{flex:1;min-width:0}
+.txt strong,.txt small{display:block}
+.txt small{font-size:12px}
+.num{font-size:13px;font-weight:800;white-space:nowrap}
+.soon{max-width:560px;margin:30px auto;padding:30px 16px;text-align:center;background:#fff;border:3px dashed var(--ink);border-radius:16px;font-weight:700}
+footer{max-width:760px;margin:34px auto 30px;padding:14px;display:grid;gap:10px;justify-items:start;font-size:13px}
+footer label{display:flex;gap:8px;align-items:center;min-height:44px}
+footer input{width:20px;height:20px;flex:none}
+footer button{min-height:44px;padding:4px 14px;background:#fff;border:2px solid var(--ink);border-radius:10px}
+
+/* 詳細 */
+dialog{width:min(620px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;padding:18px 16px 28px;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;overflow-y:auto}
+dialog::backdrop{background:rgba(29,29,27,.7)}
+.x{position:sticky;top:0;float:right;z-index:1;width:44px;height:44px;border:3px solid var(--ink);border-radius:50%;background:#fff;font-size:22px;line-height:1}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badges span{padding:1px 10px;border:2px solid var(--ink);border-radius:99px;background:#d8efff;font-size:12px;font-weight:800}
+.badges .food{background:#ffdfd2}
+.badges .goshuin{background:#fff;color:var(--red)}
+dialog h2{margin:6px 0 12px;font-size:26px;line-height:1.3}
+dialog h3{margin:24px 0 8px;font-size:17px}
+.photos{clear:both;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.photo{display:grid;place-content:center;justify-items:center;height:170px;background:#fff;border:3px dashed var(--ink);border-radius:14px}
+.photo span{font-size:42px}
+.saying{margin:16px 0;padding:12px 14px;background:#fff;border:3px solid var(--ink);border-radius:16px;font-weight:700}
+.saying,.voice p,.history p{white-space:pre-wrap;overflow-wrap:anywhere}
+.voice{margin:16px 0;padding:10px 14px;background:#fff3b8;border:3px dashed var(--ink);border-radius:16px}
+.voice small{font-weight:800}
+.voice p,.history p{margin:2px 0 0}
+.history{margin:16px 0;padding:10px 14px;background:#e3f3ea;border:3px solid var(--ink);border-radius:16px}
+.history h3{margin:0;font-size:15px}
+.like,form button{min-height:48px;padding:6px 22px;border:3px solid var(--ink);border-radius:99px;background:#fff;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.like[aria-pressed=true]{background:#ffd0dd}
+.comments{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.comments li{padding:8px 12px;background:#fff;border:2px solid var(--ink);border-radius:12px}
+.comments strong{font-size:13px}
+.comments p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.del{min-height:44px;margin-top:6px;padding:2px 14px;border:2px solid var(--red);border-radius:10px;background:#fff;color:var(--red);font-weight:800}
+form{display:grid;gap:12px;margin-top:16px;justify-items:start}
+form label{display:grid;gap:4px;width:100%;font-size:14px;font-weight:700}
+form input,form textarea{width:100%;padding:10px;font-size:16px;background:#fff;border:2px solid var(--ink);border-radius:10px}
+form button{background:var(--yellow)}
+
+/* 投稿された写真 */
+.shot{width:100%;max-height:420px;object-fit:contain;background:#fff;border:3px solid var(--ink);border-radius:14px}
+footer a,.tomap a,.done a{display:inline-flex;align-items:center;min-height:44px;color:#0b4f8a;font-weight:800}
+
+/* 投稿画面 */
+.hero.small{padding:14px}
+.hero.small h1{font-size:clamp(26px,7vw,36px)}
+.tomap,.done{max-width:760px;margin:10px auto 0;padding:0 14px}
+.done{width:calc(100% - 28px);padding:8px 14px;background:#e3f6d0;border:3px solid var(--ink);border-radius:14px}
+.done a{margin-left:10px}
+#pForm{max-width:760px;margin:10px auto 0;padding:0 14px;gap:20px;justify-items:stretch}
+#pForm h2{margin:0;font-size:22px}
+#pForm .mapscroll{width:100%;margin:-10px 0 0;border:4px solid var(--ink);border-radius:12px}
+#pMap{cursor:crosshair}
+#pMap .pin{pointer-events:none}
+.field{display:grid;gap:6px;min-width:0;margin:0;padding:0;border:0}
+.field small{font-size:13px;font-weight:400}
+.lb{font-size:16px;font-weight:800;padding:0}
+#pForm label.lb{display:block}
+.lb b{margin-left:4px;padding:1px 7px;background:var(--red);color:#fff;border-radius:6px;font-size:11px}
+.vh{position:absolute;width:1px!important;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+.pick{display:grid!important;place-items:center;min-height:56px;background:#fff;border:3px dashed var(--ink);border-radius:14px;font-size:16px!important;cursor:pointer}
+.field:focus-within .pick{outline:3px solid #0b5cad;outline-offset:2px}
+.thumbs{display:flex;flex-wrap:wrap;gap:10px}
+.thumb{position:relative;width:104px;height:104px}
+.thumb img{width:100%;height:100%;object-fit:cover;border:3px solid var(--ink);border-radius:12px}
+.thumb button{position:absolute;top:-6px;right:-6px;width:44px;min-height:44px;padding:0;border:3px solid var(--ink);border-radius:50%;background:#fff;font-size:20px;line-height:1;box-shadow:none}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{display:flex;align-items:center;gap:8px;width:auto;min-height:48px;padding:6px 16px;background:#fff;border:3px solid var(--ink);border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
+.opts label:has(:checked){background:var(--yellow)}
+.opts input{width:20px;height:20px;margin:0}
+select{width:100%;min-height:48px;padding:8px;font:inherit;font-size:16px;background:#fff;color:inherit;border:2px solid var(--ink);border-radius:10px}
+.dot{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border:2px solid var(--ink);border-radius:50%;background:#fff;opacity:.6;pointer-events:none}
+.error{margin:0;padding:10px 14px;background:#fff;border:3px solid var(--red);border-radius:12px;color:var(--red);font-weight:800}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.actions .plain{background:#fff}
+button:disabled{opacity:.5;cursor:wait}
+.postpage .card{flex-wrap:wrap}
+.postpage .card img{flex:none;width:64px;height:64px;object-fit:cover;border:3px solid var(--ink);border-radius:10px}
+.postpage .txt{min-width:140px;overflow-wrap:anywhere}
+.act{display:flex;gap:8px}
+.act button{min-height:44px;margin:0;padding:2px 14px;border-radius:10px;background:#fff;font-weight:800}
+.act .fix{border:2px solid var(--ink)}
+.postpage{padding-bottom:40px}
+
+/* 詳しい地図の拡大 */
+.zoom{display:flex;gap:8px;justify-content:center;margin:14px 0 -6px}
+.zoom button{min-height:44px;padding:4px 16px;background:#fff;border:3px solid var(--ink);border-radius:12px;font-size:14px;font-weight:800;box-shadow:none}
+.zoom button:disabled{opacity:.4;cursor:default}
+.mapscroll.zoomable{max-height:76vh;overflow:auto}
+#pForm .zoom{margin:0}
+#pForm .mapscroll{margin:0}
+
+/* 近いお店をまとめたピンの一覧 */
+#gList{clear:both}

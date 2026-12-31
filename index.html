@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja" data-mode="view">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<title>ええとこマップ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>ええとこマップ</h1>
+  <p class="sub">行ってよかった場所と、おいしいもん</p>
+</header>
+<main>
+  <div class="where">
+    <button type="button" id="back" hidden>← 日本地図</button>
+    <h2 id="place"></h2>
+  </div>
+  <p class="count" id="count"></p>
+  <nav class="areas" id="areas" aria-label="詳しい地図の切り替え"></nav>
+  <div class="filters" id="filters" role="group" aria-label="絞り込み"></div>
+  <div id="areaBody">
+    <div class="mapscroll" id="mapscroll" tabindex="0" aria-label="イラスト地図">
+      <div class="map" id="map"></div>
+    </div>
+    <p class="hint"><span id="hint"></span><span class="swipe">。地図は指で動かせます</span></p>
+    <nav class="prefs" id="prefs" aria-label="行った都道府県"></nav>
+    <section class="list">
+      <h2 id="listTitle" aria-live="polite"></h2>
+      <p id="empty" hidden>まだありません。これから足していきます。</p>
+      <div class="cards" id="cards"></div>
+    </section>
+  </div>
+  <p class="soon" id="soon" hidden></p>
+</main>
+<footer>
+  <small>地図データ（佐渡・四国以外の詳しい地図）：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>／日本地図：Natural Earth</small>
+</footer>
+
+<dialog id="group" aria-labelledby="gTitle">
+  <button type="button" class="x" id="gClose" aria-label="とじる">×</button>
+  <h2 id="gTitle">どこを見る？</h2>
+  <div class="cards" id="gList"></div>
+</dialog>
+<dialog id="sheet" aria-labelledby="sName">
+  <button type="button" class="x" id="closeBtn" aria-label="とじる">×</button>
+  <div class="badges" id="sBadges"></div>
+  <h2 id="sName"></h2>
+  <div class="photos" id="sPhotos"></div>
+  <p class="saying" id="sNote"></p>
+  <div class="voice" id="sVoice"><small>旅のひとこと</small><p></p></div>
+  <div class="history" id="sHistory"><h3>歴史・豆知識</h3><p></p></div>
+</dialog>
+<script src="photos.js"></script>
+<script src="prefs.js"></script>
+<script src="spots.js"></script>
+<script src="zoom.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

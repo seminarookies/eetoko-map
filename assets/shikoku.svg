@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" font-family="Hiragino Maru Gothic ProN,Yu Gothic,YuGothic,Meiryo,sans-serif">
+  <defs>
+    <pattern id="wave" width="60" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 20 q15 -12 30 0 q15 12 30 0" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+    <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a5e4f2"/><stop offset="100%" stop-color="#54bcd6"/>
+    </linearGradient>
+    <linearGradient id="landG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8f2a4"/><stop offset="100%" stop-color="#a3d466"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="1000" height="720" fill="url(#seaG)"/>
+  <rect x="0" y="0" width="1000" height="720" fill="url(#wave)"/>
+  <g>
+    <circle cx="930" cy="300" r="42" fill="#ffd93d" stroke="#1d1d1b" stroke-width="6"/>
+    <g stroke="#1d1d1b" stroke-width="6" stroke-linecap="round">
+      <path d="M930 236 v-14"/><path d="M930 378 v14"/>
+      <path d="M864 300 h-14"/><path d="M996 300 h14"/>
+      <path d="M882 252 l-10 -10"/><path d="M978 348 l10 10"/>
+      <path d="M978 252 l10 -10"/><path d="M882 348 l-10 10"/>
+    </g>
+  </g>
+  <g fill="#ffffff" stroke="#1d1d1b" stroke-width="5">
+    <path d="M40 300 a28 28 0 0 1 54 -9 a24 24 0 0 1 41 15 a20 20 0 0 1 -6 39 h-78 a24 24 0 0 1 -11 -45z"/>
+    <path d="M800 604 a22 22 0 0 1 42 -7 a19 19 0 0 1 32 11 a16 16 0 0 1 -5 31 h-61 a18 18 0 0 1 -8 -35z" opacity=".9"/>
+  </g>
+  <g id="LAND">
+    <path class="land" d="M-30 -30 L1030 -30 L1030 130
+      C 990 148, 950 152, 916 148
+      C 898 146, 886 152, 880 162
+      C 866 178, 850 172, 828 166
+      C 790 156, 740 168, 700 176
+      C 650 186, 600 196, 550 206
+      C 500 216, 450 228, 400 238
+      C 350 248, 310 258, 288 268
+      C 272 276, 268 292, 252 300
+      C 236 308, 218 300, 212 282
+      C 206 262, 190 252, 160 250
+      C 110 246, 50 252, -30 248 Z"
+      fill="url(#landG)" stroke="#1d1d1b" stroke-width="8" stroke-linejoin="round"/>
+    <path class="land" d="M866 192
+      C 886 208, 872 244, 848 276
+      C 820 312, 786 348, 760 364
+      C 744 374, 730 362, 740 344
+      C 754 318, 790 276, 818 236
+      C 838 208, 854 180, 866 192 Z"
+      fill="url(#landG)" stroke="#1d1d1b" stroke-width="8" stroke-linejoin="round"/>
+    <path class="land" d="M-30 380
+      C 20 368, 140 352, 250 344
+      C 300 348, 340 370, 380 376
+      C 430 384, 480 378, 540 372
+      C 600 366, 660 372, 700 392
+      C 716 400, 722 430, 716 470
+      C 708 520, 690 580, 670 640
+      C 660 676, 652 704, 648 750
+      L -30 750 Z"
+      fill="url(#landG)" stroke="#1d1d1b" stroke-width="8" stroke-linejoin="round"/>
+    <g stroke="#1d1d1b" stroke-width="6" stroke-linejoin="round">
+      <path d="M212 578 l40 -50 l40 50 z" fill="#7fc04f"/>
+      <path d="M300 590 l48 -60 l48 60 z" fill="#63ab3d"/>
+      <path d="M400 574 l40 -50 l40 50 z" fill="#7fc04f"/>
+    </g>
+    <g stroke="#8bbf4a" stroke-width="7" stroke-linecap="round">
+      <path d="M268 434 h44"/><path d="M330 444 h44"/><path d="M400 432 h44"/>
+      <path d="M300 468 h34"/><path d="M436 462 h34"/>
+    </g>
+    <g stroke="#1d1d1b" stroke-width="4" stroke-linecap="round">
+      <path d="M872 154 L886 168 L868 200 L854 190 Z" fill="#fff"/>
+      <path d="M866 166 L878 176"/><path d="M860 180 L872 188"/>
+    </g>
+    <g stroke="#1d1d1b" stroke-width="4" stroke-linecap="round">
+      <path d="M754 356 L698 382 L706 400 L762 372 Z" fill="#fff"/>
+      <path d="M736 366 L744 384"/><path d="M718 374 L726 392"/>
+    </g>
+    <g stroke="#1d1d1b" stroke-width="4" stroke-linecap="round">
+      <rect x="236" y="296" width="26" height="54" fill="#fff"/>
+      <path d="M236 312 H262"/><path d="M236 326 H262"/><path d="M236 340 H262"/>
+    </g>
+    <path d="M746 414 a14 14 0 1 1 -12 -13 a9 9 0 1 0 7 9"
+          fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#1d1d1b" stroke-width="5" stroke-linejoin="round">
+      <path d="M470 296 h56 l-10 18 h-36 z" fill="#fff"/>
+      <path d="M498 296 v-20 l20 12 -20 8" fill="#ff4d4d"/>
+    </g>
+    <g font-size="24" font-weight="900" fill="#1d1d1b"
+       text-anchor="middle" opacity=".35">
+      <text x="130" y="150">岡山</text>
+      <text x="700" y="96">兵庫</text>
+      <text x="96" y="404">香川</text>
+      <text x="596" y="500">徳島</text>
+      <text x="250" y="690">高知</text>
+      <text x="798" y="302" font-size="17">淡路島</text>
+    </g>
+  </g>
+  <g id="placard" transform="translate(36,646) rotate(-3)">
+    <rect x="0" y="0" width="252" height="54" rx="14" fill="#ffd93d" stroke="#1d1d1b" stroke-width="6"/>
+    <text id="placardText" x="126" y="37" font-size="26" font-weight="900" fill="#1d1d1b" text-anchor="middle">四国 SHIKOKU</text>
+  </g>
+</svg>
