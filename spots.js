@@ -1,5 +1,6 @@
 const REGIONS = [
   { id: "home", name: "地元・大阪", areas: ["shimamoto", "takatsuki", "ibaraki", "osaka"] },
+  { id: "wakayama", name: "和歌山", areas: ["wakayama"] },
   { id: "sado", name: "佐渡", areas: ["sado"] },
   { id: "shikoku", name: "四国", areas: ["shikoku"] },
   { id: "sendai", name: "仙台", areas: ["sendai"] },
@@ -11,6 +12,7 @@ const AREAS = [
   { id: "takatsuki", name: "高槻", pref: "大阪", map: "assets/takatsuki-town.svg", ratio: "1600/1700", start: 0.75, startY: 0.75, zoom: true, ready: true },
   { id: "ibaraki", name: "茨木", pref: "大阪", map: "assets/ibaraki-town.svg", ratio: "1600/1311", start: 0.78, startY: 0.3, zoom: true, ready: true },
   { id: "osaka", name: "大阪市", pref: "大阪", map: "assets/osaka-town.svg", ratio: "1600/2005", start: 0.4, startY: 0, zoom: true, ready: true },
+  { id: "wakayama", name: "和歌山", pref: "和歌山", map: "assets/wakayama-town.svg", ratio: "1600/1820", start: 0.1, startY: 0, zoom: true, ready: true },
   { id: "sado", name: "佐渡", pref: "新潟", map: "assets/sado.svg", ratio: "1000/720", start: 0.39, ready: true },
   { id: "shikoku", name: "四国", map: "assets/shikoku.svg", ratio: "1000/720", start: 0.5, ready: true },
   { id: "sendai", name: "仙台", pref: "宮城", map: "assets/sendai-town.svg", ratio: "1600/1553", start: 0.55, startY: 0.9, zoom: true, ready: true },
