@@ -116,6 +116,9 @@ const PHOTOS = {
     "photos/tetsunabe-IMG_1866.jpg",
     "photos/tetsunabe-IMG_1865.jpg"
   ],
+  "makinoudon": [
+    "photos/makinoudon-IMG_4982.jpg"
+  ],
   "wakayama": [
     "photos/wakayama-IMG_0844.jpg",
     "photos/wakayama-IMG_0842.jpg",
@@ -244,6 +247,9 @@ const PHOTOS = {
     "photos/denchu-IMG_7333.jpg",
     "photos/denchu-IMG_7332.jpg"
   ],
+  "luckypierrot": [
+    "photos/luckypierrot-IMG_7343.jpg"
+  ],
   "saigo": [
     "photos/saigo-IMG_8151.jpg"
   ],
@@ -288,6 +294,13 @@ const PHOTOS = {
   "kiyomizu": [
     "photos/kiyomizu-IMG_5017.jpg",
     "photos/kiyomizu-IMG_5016.jpg"
+  ],
+  "kokeshi": [
+    "photos/kokeshi-IMG_5006.jpg"
+  ],
+  "kiyomizumatcha": [
+    "photos/kiyomizumatcha-IMG_5021.jpg",
+    "photos/kiyomizumatcha-IMG_5020.jpg"
   ],
   "ubuyagasaki": [
     "photos/ubuyagasaki-IMG_3964.jpg",
