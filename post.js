@@ -233,7 +233,7 @@ function say(text) {
 }
 async function loadNews() {
   const list = await Store.recent();
-  const nameOf = id => [...SPOTS, ...mine].find(s => s.id === id)?.name || "";
+  const nameOf = id => [...SPOTS, ...SAKE, ...mine].find(s => s.id === id)?.name || "";
   $("newsEmpty").hidden = list.length > 0;
   $("news").replaceChildren(...list.map(c => {
     const li = make("li");

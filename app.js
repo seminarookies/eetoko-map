@@ -7,7 +7,7 @@ const FILTERS = [
 ];
 const $ = id => document.getElementById(id);
 let reacts = {};
-let area = null, filter = "all", current = null;
+let area = null, sake = false, filter = "all", current = null;
 
 function make(tag, cls, text) {
   const e = document.createElement(tag);
@@ -16,7 +16,7 @@ function make(tag, cls, text) {
   return e;
 }
 const react = s => reacts[s.id] || { likes: 0, mine: false, comments: 0 };
-const typeName = s => s.type === "food" ? "おいしいもん" : "おすすめ場所";
+const typeName = s => s.type === "sake" ? s.kind : s.type === "food" ? "おいしいもん" : "おすすめ場所";
 
 function chips(box, items, active, pick) {
   box.replaceChildren(...items.map(i => {
@@ -37,6 +37,7 @@ function go(id) { location.hash = id || ""; }
 function readHash() {
   const id = location.hash.slice(1);
   area = areaOf(id) ? id : null;
+  sake = id === "sake"; // 「うまい酒」のページ
 }
 
 function pin(cls, x, y, label, icon, onclick) {
@@ -121,8 +122,28 @@ function card(s, withArea, onclick) {
   c.onclick = onclick;
   return c;
 }
+function bottle(s) {
+  const b = make("button", "bottle");
+  b.type = "button";
+  const img = make("img");
+  img.src = s.photos[0].src;
+  img.alt = "";
+  b.append(img, make("strong", "", s.name), make("small", "", `${s.kind}・${s.maker}`));
+  if (Store) b.append(make("span", "num", `♥ ${react(s).likes}　💬 ${react(s).comments}`));
+  b.onclick = () => openSpot(s);
+  return b;
+}
 
 function render() {
+  $("sake").hidden = !sake;
+  $("toSake").hidden = sake || !!area;
+  if (sake) {
+    $("back").hidden = false;
+    $("place").textContent = `🍶 うまい酒　${SAKE.length}本`;
+    for (const id of ["count", "areas", "filters", "areaBody", "soon"]) $(id).hidden = true;
+    $("bottles").replaceChildren(...SAKE.map(bottle));
+    return;
+  }
   const a = area && areaOf(area), r = area && regionOf(area);
   const f = FILTERS.find(v => v.id === filter);
   const shown = shownIn();
@@ -174,6 +195,7 @@ function openSpot(s) {
     $(id).hidden = !text;
   }
   $("sBadges").replaceChildren(make("span", s.type, typeName(s)),
+    ...(s.maker ? [make("span", "maker", s.maker)] : []),
     ...(s.goshuin ? [make("span", "goshuin", "御朱印あり")] : []));
   $("sPhotos").replaceChildren(...s.photos.map(p => {
     if (p.src) { // 投稿された本物の写真
@@ -273,6 +295,8 @@ addEventListener("resize", redrawPins);
 $("gClose").onclick = () => $("group").close();
 $("group").onclick = e => { if (e.target === $("group")) $("group").close(); };
 $("back").onclick = () => go("");
+$("toSake").textContent = `🍶 うまい酒のページへ（${SAKE.length}本）`;
+$("toSake").onclick = () => go("sake");
 function show() {
   if ($("sheet").open) $("sheet").close();
   if ($("group").open) $("group").close();

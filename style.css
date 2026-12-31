@@ -166,3 +166,15 @@ button:disabled{opacity:.5;cursor:wait}
 #react{margin-top:16px}
 #news small,#news strong{display:block}
 #logout{min-height:44px;padding:2px 14px;background:#fff;border:2px solid var(--ink);border-radius:10px;font-weight:800}
+
+/* うまい酒のページ */
+.tosake{display:block;min-height:48px;margin:14px auto 0;padding:6px 20px;background:#fff;border:3px solid var(--ink);border-radius:14px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.sake{max-width:900px;margin:0 auto;padding:0 14px}
+.bottles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.bottle{display:flex;flex-direction:column;gap:4px;min-width:0;padding:8px 8px 10px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow-wrap:anywhere}
+.bottle img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--ink);border-radius:10px}
+.bottle strong{line-height:1.4}
+.bottle small{font-size:12px}
+.bottle .num{margin-top:auto}
+.badges .sake{max-width:none;margin:0;background:#ece4ff}
+.badges .maker{background:#fff}

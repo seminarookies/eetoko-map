@@ -325,5 +325,34 @@ const PHOTOS = {
   "hirome": [
     "photos/hirome-IMG_5153.jpg",
     "photos/hirome-IMG_5154.jpg"
+  ],
+  "sake-kariho": [
+    "photos/sake-kariho-IMG_4445.jpg",
+    "photos/sake-kariho-IMG_4444.jpg"
+  ],
+  "sake-shimokurose": [
+    "photos/sake-shimokurose-IMG_2596.jpg"
+  ],
+  "sake-doburoku": [
+    "photos/sake-doburoku-IMG_2886.jpg",
+    "photos/sake-doburoku-IMG_2885.jpg"
+  ],
+  "sake-yamamoto": [
+    "photos/sake-yamamoto-IMG_2889.jpg",
+    "photos/sake-yamamoto-IMG_2888.jpg"
+  ],
+  "sake-hinotori": [
+    "photos/sake-hinotori-IMG_4291.jpg"
+  ],
+  "sake-ushimitsu": [
+    "photos/sake-ushimitsu-IMG_4296.jpg"
+  ],
+  "sake-maetel": [
+    "photos/sake-maetel-IMG_3077.jpg",
+    "photos/sake-maetel-IMG_3078.jpg"
+  ],
+  "sake-mugen": [
+    "photos/sake-mugen-IMG_3473.jpg",
+    "photos/sake-mugen-IMG_3472.jpg"
   ]
 };

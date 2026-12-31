@@ -312,3 +312,21 @@ const SPOTS = [
     note: "最後のごはん。目玉焼きをのせた鉄板そばめしと、ラーメン。",
     history: "そばめしは神戸・長田の名物。お好み焼き店で、お客さんが持ってきた弁当の冷やご飯を、焼きそばと一緒に炒めたのが始まりとされる。" }
 ];
+const SAKE = [
+  { id: "sake-kariho", type: "sake", icon: "🍶", name: "刈穂 岩ガキ専用日本酒", kind: "日本酒", maker: "秋田清酒（秋田県大仙市）", photos: shots("sake-kariho"),
+    history: "岩ガキにほれこんだ蔵元が、岩ガキのプロと意見を交わして造った純米酒。ラベルの裏には「もちろん、秋田以外の岩ガキにも合います」とある。" },
+  { id: "sake-shimokurose", type: "sake", icon: "🍶", name: "雄和 下黒瀬 やまはげ", kind: "日本酒", maker: "秋田市雄和 下黒瀬地区のお酒", photos: shots("sake-shimokurose"),
+    history: "下黒瀬に住む人や農家が「地元の米で造った日本酒が飲みたい」と、2020年に企画した純米吟醸酒。「やまはげ」は、この地区に伝わる、なまはげに似た行事の名前。" },
+  { id: "sake-doburoku", type: "sake", icon: "🍶", name: "稲とアガベ どぶろく 02", kind: "どぶろく", maker: "稲とアガベ（秋田県男鹿市）", photos: shots("sake-doburoku"),
+    history: "男鹿市で、昔の駅舎を使った醸造所が造るどぶろく。ラベルによると、お米は秋田県産の「改良信交」を100%使っている。" },
+  { id: "sake-yamamoto", type: "sake", icon: "🍶", name: "山本 うきうき", kind: "日本酒", maker: "山本酒造店（秋田県）", photos: shots("sake-yamamoto"),
+    history: "しぼりたての生酒に、うすく滓（おり）をからめた純米吟醸の限定酒。「うきうき」は、蔵元が春をイメージして思い浮かんだ言葉だと、ラベルに書いてある。" },
+  { id: "sake-hinotori", type: "sake", icon: "🍶", name: "新政 陽乃鳥（ひのとり）", kind: "日本酒", maker: "新政酒造（秋田市）", photos: shots("sake-hinotori"),
+    history: "仕込み水の一部をお酒に代えて造る「貴醸酒」。裏のラベルによると、秋田県産のお米だけを使い、木の桶で仕込んでいる。" },
+  { id: "sake-ushimitsu", type: "sake", icon: "🍶", name: "丑三つ迄 六号生酛", kind: "日本酒", maker: "秋田酒類製造（秋田市）", photos: shots("sake-ushimitsu"),
+    history: "「高清水」で知られる蔵のお酒。取り扱うお店が限られている銘柄。" },
+  { id: "sake-maetel", type: "sake", icon: "🍶", name: "銀河鉄道999 メーテルのくら", kind: "泡盛", maker: "ヘリオス酒造（沖縄県）", photos: shots("sake-maetel"),
+    history: "樫の樽で3年ねかせた古酒「くら」に、松本零士さんの『銀河鉄道999』のメーテルを描いた泡盛。" },
+  { id: "sake-mugen", type: "sake", icon: "🍶", name: "MUGEN白波 The Tropical Wave", kind: "芋焼酎", maker: "薩摩酒造（鹿児島県）", photos: shots("sake-mugen"),
+    history: "「MUGEN」は、本格焼酎の無限の可能性を追いかけるという意味。首のふだには「香り引き立つ炭酸割りで！」とある。" }
+];
