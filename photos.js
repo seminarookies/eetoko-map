@@ -157,5 +157,173 @@ const PHOTOS = {
   "mikisa": [
     "photos/mikisa-miki-02.jpg",
     "photos/mikisa-miki-01.jpg"
+  ],
+  "heiemon": [
+    "photos/heiemon-IMG_0495.jpg"
+  ],
+  "ogaeki": [
+    "photos/ogaeki-IMG_0076.jpg",
+    "photos/ogaeki-IMG_0075.jpg"
+  ],
+  "ogaya": [
+    "photos/ogaya-IMG_0088.jpg",
+    "photos/ogaya-IMG_0087.jpg"
+  ],
+  "godzilla": [
+    "photos/godzilla-IMG_0113.jpg",
+    "photos/godzilla-IMG_0112.jpg"
+  ],
+  "yosuke": [
+    "photos/yosuke-IMG_0024.jpg"
+  ],
+  "mugonkan": [
+    "photos/mugonkan-IMG_0212.jpg",
+    "photos/mugonkan-IMG_0213.jpg"
+  ],
+  "kurobe": [
+    "photos/kurobe-IMG_0156.jpg",
+    "photos/kurobe-IMG_0161.jpg",
+    "photos/kurobe-IMG_0163.jpg",
+    "photos/kurobe-IMG_0182.jpg"
+  ],
+  "murodo": [
+    "photos/murodo-IMG_0180.jpg"
+  ],
+  "toyotamuseum": [
+    "photos/toyotamuseum-IMG_0259.jpg",
+    "photos/toyotamuseum-IMG_0284.jpg",
+    "photos/toyotamuseum-IMG_0265.jpg",
+    "photos/toyotamuseum-IMG_0263.jpg"
+  ],
+  "tsukiji": [
+    "photos/tsukiji-IMG_8498.jpg",
+    "photos/tsukiji-IMG_8499.jpg",
+    "photos/tsukiji-IMG_8500.jpg"
+  ],
+  "toyako": [
+    "photos/toyako-IMG_7346.jpg",
+    "photos/toyako-IMG_7345.jpg"
+  ],
+  "tvtower": [
+    "photos/tvtower-IMG_7349.jpg"
+  ],
+  "hitsujigaoka": [
+    "photos/hitsujigaoka-IMG_7355.jpg"
+  ],
+  "escon": [
+    "photos/escon-IMG_7362.jpg",
+    "photos/escon-IMG_7364.jpg",
+    "photos/escon-IMG_7369.jpg",
+    "photos/escon-IMG_7365.jpg"
+  ],
+  "goryokaku": [
+    "photos/goryokaku-IMG_7255.jpg",
+    "photos/goryokaku-IMG_7256.jpg"
+  ],
+  "harristos": [
+    "photos/harristos-IMG_7275.jpg"
+  ],
+  "hachimanzaka": [
+    "photos/hachimanzaka-IMG_7277.jpg"
+  ],
+  "kokaido": [
+    "photos/kokaido-IMG_7280.jpg"
+  ],
+  "hakodateyama": [
+    "photos/hakodateyama-IMG_7320.jpg",
+    "photos/hakodateyama-IMG_7292.jpg",
+    "photos/hakodateyama-IMG_7290.jpg"
+  ],
+  "akarenga": [
+    "photos/akarenga-IMG_7329.jpg"
+  ],
+  "hasesuto": [
+    "photos/hasesuto-IMG_7331.jpg"
+  ],
+  "denchu": [
+    "photos/denchu-IMG_7333.jpg",
+    "photos/denchu-IMG_7332.jpg"
+  ],
+  "saigo": [
+    "photos/saigo-IMG_8151.jpg"
+  ],
+  "tohaku": [
+    "photos/tohaku-IMG_8150.jpg",
+    "photos/tohaku-IMG_8149.jpg"
+  ],
+  "ameyoko": [
+    "photos/ameyoko-IMG_8154.jpg"
+  ],
+  "misen": [
+    "photos/misen-IMG_0494.jpg"
+  ],
+  "kumamon": [
+    "photos/kumamon-IMG_6181.jpg",
+    "photos/kumamon-IMG_6182.jpg",
+    "photos/kumamon-IMG_6180.jpg"
+  ],
+  "kumamotojo": [
+    "photos/kumamotojo-IMG_4804.jpg",
+    "photos/kumamotojo-IMG_4806.jpg",
+    "photos/kumamotojo-IMG_4807.jpg"
+  ],
+  "yulax": [
+    "photos/yulax-IMG_4976.jpg",
+    "photos/yulax-IMG_4975.jpg",
+    "photos/yulax-IMG_4980.jpg"
+  ],
+  "tenmangu": [
+    "photos/tenmangu-IMG_6165.jpg",
+    "photos/tenmangu-IMG_6169.jpg",
+    "photos/tenmangu-IMG_6167.jpg",
+    "photos/tenmangu-IMG_6166.jpg",
+    "photos/tenmangu-IMG_6170.jpg"
+  ],
+  "nijojo": [
+    "photos/nijojo-IMG_5745.jpg",
+    "photos/nijojo-IMG_5734.jpg",
+    "photos/nijojo-IMG_5743.jpg",
+    "photos/nijojo-IMG_5750.jpg"
+  ],
+  "kiyomizu": [
+    "photos/kiyomizu-IMG_5017.jpg",
+    "photos/kiyomizu-IMG_5016.jpg"
+  ],
+  "ubuyagasaki": [
+    "photos/ubuyagasaki-IMG_3964.jpg",
+    "photos/ubuyagasaki-IMG_3967.jpg",
+    "photos/ubuyagasaki-IMG_3965.jpg",
+    "photos/ubuyagasaki-IMG_3966.jpg"
+  ],
+  "korakuen": [
+    "photos/korakuen-IMG_4954.jpg",
+    "photos/korakuen-IMG_4951.jpg",
+    "photos/korakuen-IMG_4956.jpg",
+    "photos/korakuen-IMG_4957.jpg",
+    "photos/korakuen-IMG_4963.jpg"
+  ],
+  "okayamajo": [
+    "photos/okayamajo-IMG_4962.jpg"
+  ],
+  "tokyotower": [
+    "photos/tokyotower-IMG_5344.jpg",
+    "photos/tokyotower-IMG_5341.jpg",
+    "photos/tokyotower-IMG_5342.jpg"
+  ],
+  "hazama": [
+    "photos/hazama-IMG_5339.jpg"
+  ],
+  "ajihiro": [
+    "photos/ajihiro-IMG_2641.jpg",
+    "photos/ajihiro-IMG_2640.jpg"
+  ],
+  "ryoma": [
+    "photos/ryoma-IMG_5151.jpg",
+    "photos/ryoma-IMG_5147.jpg",
+    "photos/ryoma-IMG_5150.jpg"
+  ],
+  "hirome": [
+    "photos/hirome-IMG_5153.jpg",
+    "photos/hirome-IMG_5154.jpg"
   ]
 };
