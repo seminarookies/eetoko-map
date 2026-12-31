@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mwbrsgwuldzkopmzwyye.supabase.co; img-src 'self' data: https://mwbrsgwuldzkopmzwyye.supabase.co; style-src 'self' 'unsafe-inline'">
+<title>投稿画面｜ええとこマップ</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=2598f706">
+</head>
+<body class="postpage">
+<p class="proto" id="proto" hidden>おためし：投稿はこのブラウザの中だけに残り、どこにも公開されません</p>
+<header class="hero small"><h1>ええとこを投稿</h1></header>
+<main>
+  <p class="tomap"><a href="index.html">← 地図を見る</a></p>
+  <p id="done" class="done" role="status" hidden></p>
+
+  <form id="login" class="login" hidden>
+    <h2>ログイン</h2>
+    <p id="lError" class="error" role="alert" hidden></p>
+    <label>メールアドレス
+      <input type="email" id="lMail" autocomplete="username" required>
+    </label>
+    <label>パスワード
+      <input type="password" id="lPass" autocomplete="current-password" required>
+    </label>
+    <button type="submit" id="lSend">ログインする</button>
+  </form>
+
+  <div id="desk" hidden>
+
+  <form id="pForm" novalidate>
+    <h2 id="formTitle">新しい投稿</h2>
+
+    <div class="field">
+      <span class="lb" id="lbPhoto">写真 <b>必須</b></span>
+      <label class="pick" for="pFiles">📷 写真を選ぶ</label>
+      <input type="file" id="pFiles" class="vh" accept="image/*" multiple aria-describedby="phHelp">
+      <small id="phHelp">4枚まで。1枚目が最初に出ます。人の顔が写っていないか、確かめてください</small>
+      <p id="phMsg" class="error" role="alert" hidden></p>
+      <div class="thumbs" id="pThumbs"></div>
+    </div>
+
+    <label class="field"><span class="lb">名前 <b>必須</b></span>
+      <input id="pName" maxlength="30" autocomplete="off" placeholder="お店や場所の名前">
+    </label>
+
+    <label class="field"><span class="lb">ひとこと</span>
+      <textarea id="pNote" maxlength="200" rows="3" placeholder="おすすめのポイント"></textarea>
+    </label>
+
+    <label class="field"><span class="lb">歴史・豆知識</span>
+      <textarea id="pHistory" maxlength="400" rows="3" placeholder="由来や昔の話（なくてもOK）"></textarea>
+    </label>
+
+    <fieldset class="field">
+      <legend class="lb">種類 <b>必須</b></legend>
+      <div class="opts">
+        <label><input type="radio" name="type" value="place"> おすすめ場所</label>
+        <label><input type="radio" name="type" value="food"> おいしいもん</label>
+      </div>
+    </fieldset>
+
+    <div class="field opts">
+      <label><input type="checkbox" id="pGoshuin"> 御朱印あり</label>
+    </div>
+
+    <div class="field">
+      <label class="lb" for="pArea">地図 <b>必須</b></label>
+      <select id="pArea"></select>
+      <small id="posHelp">地図を押すと、そこにピンが立ちます。薄い点は、すでにある場所です</small>
+    </div>
+    <div class="mapscroll" id="pScroll">
+      <div class="map" id="pMap" tabindex="0" role="application" aria-label="ピンの位置。押すか、矢印キーで動かせます"></div>
+    </div>
+
+    <p id="pError" class="error" role="alert" hidden></p>
+    <div class="actions">
+      <button type="submit" id="pSend">投稿する</button>
+      <button type="button" id="pCancel" class="plain" hidden>修正をやめる</button>
+    </div>
+  </form>
+
+  <section class="list">
+    <h2 id="mineTitle"></h2>
+    <p id="mineEmpty">まだ投稿はありません。</p>
+    <div class="cards" id="mine"></div>
+  </section>
+
+  <section class="list">
+    <h2>新しいコメント</h2>
+    <p id="newsEmpty">まだコメントはありません。</p>
+    <ul class="comments" id="news"></ul>
+  </section>
+  <p class="tomap"><button type="button" id="logout" class="fix">ログアウトする</button></p>
+  </div>
+</main>
+<script src="photos.js?v=40831d00"></script>
+<script src="spots.js?v=25b87191"></script>
+<script src="config.js?v=dea8bf7a"></script>
+<script src="store.js?v=4a28afde"></script>
+<script src="zoom.js?v=03f678ac"></script>
+<script src="post.js?v=703599ca"></script>
+</body>
+</html>

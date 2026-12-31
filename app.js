@@ -1,5 +1,4 @@
 "use strict";
-const KEY = "eetokoMap.prototype.v1";
 const FILTERS = [
   { id: "all", label: "フル", test: () => true },
   { id: "place", label: "おすすめ場所", test: s => s.type === "place" },
@@ -7,26 +6,16 @@ const FILTERS = [
   { id: "goshuin", label: "御朱印", test: s => s.goshuin }
 ];
 const $ = id => document.getElementById(id);
-const VIEW_ONLY = document.documentElement.dataset.mode === "view"; // 公開用の、見るだけのサイト
-const fresh = () => ({ liked: {}, comments: {}, name: "" });
-let store = load();
-let area = null, filter = "all", current = null, owner = false;
+let reacts = {};
+let area = null, filter = "all", current = null;
 
-function load() {
-  try { return { ...fresh(), ...JSON.parse(localStorage.getItem(KEY)) }; }
-  catch { return fresh(); }
-}
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* 保存できなくても表示は続ける */ }
-}
 function make(tag, cls, text) {
   const e = document.createElement(tag);
   if (cls) e.className = cls;
   if (text !== undefined) e.textContent = text;
   return e;
 }
-const likes = s => s.likes + (store.liked[s.id] ? 1 : 0);
-const comments = s => store.comments[s.id] || s.comments;
+const react = s => reacts[s.id] || { likes: 0, mine: false, comments: 0 };
 const typeName = s => s.type === "food" ? "おいしいもん" : "おすすめ場所";
 
 function chips(box, items, active, pick) {
@@ -128,7 +117,7 @@ function card(s, withArea, onclick) {
   t.append(make("strong", "", s.name),
     make("small", "", (withArea ? areaOf(s.area).name + "・" : "") + typeName(s) + (s.goshuin ? "・御朱印あり" : "")));
   c.append(make("span", "ic", s.icon), t);
-  if (!VIEW_ONLY) c.append(make("span", "num", `♥ ${likes(s)}　💬 ${comments(s).length}`));
+  if (Store) c.append(make("span", "num", `♥ ${react(s).likes}　💬 ${react(s).comments}`));
   c.onclick = onclick;
   return c;
 }
@@ -197,31 +186,49 @@ function openSpot(s) {
     d.append(make("span", "", p.includes("御朱印") ? "📖" : s.icon), make("small", "", `仮：${p}`));
     return d;
   }));
-  if (!VIEW_ONLY) {
-    $("cName").value = store.name;
+  if (Store) {
+    $("cName").value = Store.name();
     $("cText").value = "";
-    renderReactions();
+    sorryAt("");
+    drawLike();
+    $("cTitle").textContent = "コメント";
+    $("cList").replaceChildren();
+    loadComments();
   }
   $("sheet").showModal();
   $("sheet").scrollTop = 0;
 }
 
-function renderReactions() {
-  const s = current, on = !!store.liked[s.id];
-  $("likeBtn").textContent = `${on ? "♥ いいね済み" : "♡ いいね"}　${likes(s)}`;
-  $("likeBtn").setAttribute("aria-pressed", String(on));
-  const list = comments(s);
+function sorryAt(text) {
+  $("cMsg").textContent = text;
+  $("cMsg").hidden = !text;
+}
+function drawLike() {
+  const r = react(current);
+  $("likeBtn").textContent = `${r.mine ? "♥ いいね済み" : "♡ いいね"}　${r.likes}`;
+  $("likeBtn").setAttribute("aria-pressed", String(r.mine));
+}
+async function loadComments() {
+  const s = current;
+  let list;
+  try { list = await Store.comments(s.id); }
+  catch (e) { if (current === s) sorryAt(sorry(e)); return; }
+  reacts[s.id] = { ...react(s), comments: list.length };
+  render();
+  if (current !== s) return;
   $("cTitle").textContent = `コメント　${list.length}件`;
-  $("cList").replaceChildren(...list.map((c, i) => {
+  $("cList").replaceChildren(...list.map(c => {
     const li = make("li");
-    li.append(make("strong", "", c.name || "ななしさん"), make("p", "", c.text));
-    if (owner) {
+    li.append(make("strong", "", c.name || "ななしさん"), make("p", "", c.body));
+    if (Store.signedIn()) { // 投稿する人にだけ出る。消せるかどうかは、データベースの側でも確かめている
       const d = make("button", "del", "削除");
       d.type = "button";
-      d.onclick = () => {
+      d.onclick = async () => {
         if (!d.dataset.sure) { d.dataset.sure = "1"; d.textContent = "本当に消す"; return; }
-        store.comments[s.id] = list.filter((_, n) => n !== i);
-        save(); renderReactions(); render();
+        d.disabled = true;
+        try { await Store.removeComment(c.id); }
+        catch (e) { d.disabled = false; sorryAt(sorry(e)); return; }
+        loadComments();
       };
       li.append(d);
     }
@@ -229,31 +236,38 @@ function renderReactions() {
   }));
 }
 
-if (!VIEW_ONLY) {
-  $("likeBtn").onclick = () => {
-    if (store.liked[current.id]) delete store.liked[current.id];
-    else store.liked[current.id] = true;
-    save(); renderReactions(); render();
+if (Store) {
+  $("likeBtn").onclick = async () => {
+    const s = current, on = !react(s).mine;
+    $("likeBtn").disabled = true;
+    sorryAt("");
+    try {
+      const likes = await Store.like(s.id, on);
+      reacts[s.id] = { ...react(s), likes, mine: on };
+      render();
+    } catch (e) { if (current === s) sorryAt(sorry(e)); }
+    $("likeBtn").disabled = false;
+    drawLike();
   };
-  $("cForm").onsubmit = e => {
+  $("cForm").onsubmit = async e => {
     e.preventDefault();
-    const text = $("cText").value.trim();
+    const s = current, name = $("cName").value.trim(), text = $("cText").value.trim();
     if (!text) { $("cText").value = ""; $("cText").reportValidity(); return; }
-    store.name = $("cName").value.trim();
-    store.comments[current.id] = [...comments(current), { name: store.name, text }];
-    save();
-    $("cText").value = "";
-    renderReactions(); render();
+    Store.setName(name);
+    sorryAt("");
+    $("cSend").disabled = true;
+    try {
+      await Store.comment(s.id, name, text);
+      if (current === s) { $("cText").value = ""; loadComments(); }
+    } catch (e) { if (current === s) sorryAt(sorry(e)); }
+    $("cSend").disabled = false;
   };
 }
+$("proto").hidden = !Store?.local;
+$("toPost").hidden = !Store?.signedIn();
+$("react").hidden = !Store;
 $("closeBtn").onclick = () => $("sheet").close();
 $("sheet").onclick = e => { if (e.target === $("sheet")) $("sheet").close(); };
-if (!VIEW_ONLY) {
-  $("owner").checked = false;
-  $("owner").onchange = e => { owner = e.target.checked; };
-  $("reset").onclick = () => { store = fresh(); save(); render(); };
-}
-
 const zoom = makeZoom($("mapscroll"), $("map"), redrawPins);
 addEventListener("resize", redrawPins);
 $("gClose").onclick = () => $("group").close();
@@ -272,7 +286,8 @@ function show() {
 }
 addEventListener("hashchange", show);
 addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
-(VIEW_ONLY ? Promise.resolve([]) : Posts.all())
-  .then(list => SPOTS.push(...list.map(p => Posts.toSpot(p))))
-  .catch(() => { /* 投稿を読めなくても、地図は表示する */ })
-  .then(show);
+show();
+if (Store) {
+  Store.posts().then(list => { SPOTS.push(...list.filter(p => areaOf(p.area)).map(Store.toSpot)); render(); }).catch(() => {});
+  Store.reactions().then(r => { reacts = { ...r, ...reacts }; render(); }).catch(() => {});
+}
