@@ -194,7 +194,11 @@ function renderTopic(p) {
 function render() {
   $("sake").hidden = page !== "sake";
   $("topic").hidden = !page || page === "sake";
-  $("toPages").hidden = !!page || !!area;
+  const top = !page && !area;
+  $("toPages").hidden = $("about").hidden = $("lead").hidden = !top;
+  $("where").hidden = top;
+  $("hero").classList.toggle("top", top);
+  if (top) $("prefs").before($("filters")); else $("areaBody").before($("filters"));
   $("toPages").replaceChildren(...Object.entries(PAGES).map(([id, p]) => {
     const b = make("button", "tosake", `${p.icon} ${p.name}　${listOf(id).length}${p.unit}`);
     b.type = "button";
@@ -216,7 +220,7 @@ function render() {
   const ready = !a || a.ready;
 
   $("back").hidden = !a;
-  $("place").textContent = a ? r.name : "日本地図";
+  $("place").textContent = a ? r.name : "";
   const tabs = r ? r.areas.filter(id => id === area || SPOTS.some(s => s.area === id)) : [];
   $("areas").hidden = tabs.length < 2;
   chips($("areas"), r ? tabs.map(id => ({ id, label: areaOf(id).name + (areaOf(id).ready ? "" : "（準備中）") })) : [],
@@ -246,7 +250,9 @@ function render() {
   $("map").className = a ? "map" : "map japan";
   $("map").style.aspectRatio = a ? a.ratio : `${JAPAN.w}/${JAPAN.h}`;
   $("hint").textContent = a ? "ピンを押すと、写真とひとことが出ます" : "色の付いた県を押すと、その県の地図に入ります";
-  $("map").replaceChildren(img, ...(a ? spotPins(a, shown) : []));
+  const sign = make("p", "sign", "色の付いた県を、押してみて");
+  sign.ariaHidden = "true"; // 同じ案内が地図の下にもある
+  $("map").replaceChildren(img, ...(a ? spotPins(a, shown) : [sign]));
   $("listTitle").textContent = `${a ? "" : "全国・"}${f.label}　${shown.length}か所`;
   $("empty").hidden = shown.length > 0;
   $("cards").replaceChildren(...shown.map(s => card(s, !a, () => openSpot(s))));

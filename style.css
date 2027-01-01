@@ -15,6 +15,11 @@ h1{margin:0;color:#fff;font-size:clamp(32px,9vw,48px);line-height:1.2;font-weigh
 .sub{display:inline-block;margin:10px 0 0;padding:4px 16px;background:var(--yellow);border:3px solid var(--ink);border-radius:99px;font-weight:800;font-size:14px}
 
 /* エリアと絞り込み */
+.hero.top{padding:10px 14px 12px}
+.hero.top h1{font-size:clamp(28px,8vw,46px)}
+.hero.top .sub{margin:4px 0 0;padding:0;background:none;border:0;font-size:13px}
+.lead{margin:6px 0 0;font-size:min(6vw,32px);font-weight:900;line-height:1.35}
+.lead span{display:inline-block}
 .areas,.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 0}
 .chip{min-height:44px;padding:6px 15px;background:#fff;border:3px solid var(--ink);border-radius:99px;font-weight:800;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
 .chip[aria-pressed=true]{background:var(--yellow)}
@@ -37,6 +42,11 @@ h1{margin:0;color:#fff;font-size:clamp(32px,9vw,48px);line-height:1.2;font-weigh
 .japan .inset{fill:none;stroke-width:3;stroke-dasharray:9 7}
 .japan .lead{fill:none;stroke-width:2.5;pointer-events:none}
 .japan text{font-size:25px;font-weight:900;text-anchor:middle;dominant-baseline:central;fill:var(--ink);stroke:#fff;stroke-width:6;paint-order:stroke;stroke-linejoin:round;pointer-events:none}
+.hero.top+main .mapscroll{margin-top:0;border-top:0}
+.sign{position:absolute;left:2%;top:1.6%;margin:0;padding:.15em .7em;background:var(--yellow);border:3px solid var(--ink);border-radius:8px;font-size:min(3.6vw,22px);font-weight:800;line-height:1.4;white-space:nowrap;transform:rotate(-2deg);pointer-events:none}
+.about{max-width:640px;margin:20px auto 6px;padding:0 18px;font-size:14.5px;line-height:1.8}
+.about p{margin:0 0 12px}
+#areaBody .filters{padding-bottom:10px}
 .count{width:fit-content;margin:8px auto 0;padding:3px 18px;background:var(--yellow);border:3px solid var(--ink);border-radius:99px;font-weight:800}
 .prefs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px;margin:0 auto;padding:4px 10px 0}
 .prefs .chip:disabled{cursor:default}

@@ -8,21 +8,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mwbrsgwuldzkopmzwyye.supabase.co; img-src 'self' data: https://mwbrsgwuldzkopmzwyye.supabase.co; style-src 'self' 'unsafe-inline'">
 <title>ええとこマップ</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=173fe43f">
+<link rel="stylesheet" href="style.css?v=a85ea514">
 </head>
 <body>
 <p class="proto" id="proto" hidden>おためし：このMacの中だけで見られます。いいねとコメントも、このブラウザの中だけに残ります</p>
-<header class="hero">
+<header class="hero" id="hero">
   <h1>ええとこマップ</h1>
+  <p class="lead" id="lead"><span>人生、あと何か所の</span><span>「ええとこ」に出会えるやろう。</span></p>
   <p class="sub">行ってよかった場所と、おいしいもん</p>
 </header>
 <main>
-  <div class="where">
+  <div class="where" id="where">
     <button type="button" id="back" hidden>← 日本地図</button>
     <h2 id="place"></h2>
   </div>
-  <p class="count" id="count"></p>
-  <nav class="topages" id="toPages" aria-label="テーマのページ"></nav>
   <nav class="areas" id="areas" aria-label="詳しい地図の切り替え"></nav>
   <div class="filters" id="filters" role="group" aria-label="絞り込み"></div>
   <div id="areaBody">
@@ -30,6 +29,12 @@
       <div class="map" id="map"></div>
     </div>
     <p class="hint"><span id="hint"></span><span class="swipe">。地図は指で動かせます</span></p>
+    <p class="count" id="count"></p>
+    <nav class="topages" id="toPages" aria-label="テーマのページ"></nav>
+    <section class="about" id="about" aria-label="この地図のこと">
+      <p>旅先で出会った景色。<br>ふらっと入ったお店。<br>忘れられない一杯。<br>何気ない日常の中で見つけた、お気に入りの場所。</p>
+      <p>関西に住む一人のおっちゃんが、実際に足を運んで「ここ、ええやん！」と思った場所を、少しずつ地図に残しています。<br>自分の思い出が、誰かの次のお出かけのきっかけになれば嬉しいです。</p>
+    </section>
     <nav class="prefs" id="prefs" aria-label="行った都道府県"></nav>
     <section class="list">
       <h2 id="listTitle" aria-live="polite"></h2>
@@ -104,6 +109,6 @@
 <script src="config.js?v=dea8bf7a"></script>
 <script src="store.js?v=4c903528"></script>
 <script src="zoom.js?v=03f678ac"></script>
-<script src="app.js?v=26dd6803"></script>
+<script src="app.js?v=52276573"></script>
 </body>
 </html>
