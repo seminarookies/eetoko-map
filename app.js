@@ -18,7 +18,7 @@ const PAGES = {
 const listOf = id => id === "sake" ? SAKE : SPOTS.filter(PAGES[id].test);
 const $ = id => document.getElementById(id);
 let reacts = {};
-let area = null, page = null, topicFilter = "all", filter = "all", current = null;
+let area = null, page = null, topicFilter = "all", sakePref = "", sakeKind = "", filter = "all", current = null;
 
 function make(tag, cls, text) {
   const e = document.createElement(tag);
@@ -144,6 +144,36 @@ function bottle(s, text) {
   b.onclick = () => openSpot(s);
   return b;
 }
+const KINDS = ["日本酒", "どぶろく", "焼酎・泡盛", "ウイスキー"];
+const kindOf = s => /焼酎|泡盛/.test(s.kind) ? "焼酎・泡盛" : s.kind;
+function renderSake() {
+  const inPref = s => !sakePref || s.pref === sakePref, inKind = s => !sakeKind || kindOf(s) === sakeKind;
+  const fill = (box, all, names, of, rest, now) => {
+    const list = SAKE.filter(rest), count = n => list.filter(s => of(s) === n).length;
+    box.replaceChildren(...["", ...names.filter(count)].map(n => {
+      const o = make("option", "", n ? `${n}（${count(n)}本）` : `${all}（${list.length}本）`);
+      o.value = n;
+      return o;
+    }));
+    box.value = now;
+  };
+  const prefs = PREFS.map(p => p.name);
+  fill($("byPref"), "全部の県", prefs, s => s.pref, inKind, sakePref);
+  fill($("byKind"), "全部の種類", KINDS, kindOf, inPref, sakeKind);
+  $("sakeAll").disabled = !sakePref && !sakeKind;
+  const [names, of] = sakePref ? [KINDS, kindOf] : [prefs, s => s.pref];
+  const shown = SAKE.filter(s => inPref(s) && inKind(s));
+  $("bottles").replaceChildren(...names.flatMap(n => {
+    const list = shown.filter(s => of(s) === n);
+    if (!list.length) return [];
+    const row = make("div", "bottles");
+    row.append(...list.map(s => bottle(s, `${s.kind}・${s.maker}`)));
+    return [make("h3", "shelf", `${n}　${list.length}本`), row];
+  }));
+}
+$("byPref").onchange = e => { sakePref = e.target.value; renderSake(); };
+$("byKind").onchange = e => { sakeKind = e.target.value; renderSake(); };
+$("sakeAll").onclick = () => { sakePref = sakeKind = ""; renderSake(); $("byPref").focus(); };
 const prefNo = s => PREFS.findIndex(p => p.name === prefOf(s));
 function renderTopic(p) {
   const f = p.filters.find(v => v.id === topicFilter) || p.filters[0];
@@ -176,7 +206,7 @@ function render() {
     $("back").hidden = false;
     $("place").textContent = `${p.icon} ${p.name}　${listOf(page).length}${p.unit}`;
     for (const id of ["count", "areas", "filters", "areaBody", "soon"]) $(id).hidden = true;
-    if (page === "sake") $("bottles").replaceChildren(...SAKE.map(s => bottle(s, `${s.kind}・${s.maker}`)));
+    if (page === "sake") renderSake();
     else renderTopic(p);
     return;
   }

@@ -188,6 +188,10 @@ button:disabled{opacity:.5;cursor:wait}
 .topages{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:14px 10px 0}
 .tosake{min-height:48px;padding:6px 20px;background:#fff;border:3px solid var(--ink);border-radius:14px;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
 .sake{max-width:900px;margin:0 auto;padding:0 14px}
+.choose{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:center;margin-top:16px}
+.choose label{flex:1 1 140px;max-width:280px;font-weight:800;font-size:14px}
+.choose .chip:disabled{opacity:.45;box-shadow:none;cursor:default}
+.shelf{font-size:19px;margin:22px 0 10px}
 .bottles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
 .bottle{display:flex;flex-direction:column;gap:4px;min-width:0;padding:8px 8px 10px;text-align:left;background:#fff;border:3px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);overflow-wrap:anywhere}
 .bottle img{width:100%;aspect-ratio:3/4;object-fit:cover;border:2px solid var(--ink);border-radius:10px}
