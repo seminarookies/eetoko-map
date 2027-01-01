@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mwbrsgwuldzkopmzwyye.supabase.co; img-src 'self' data: https://mwbrsgwuldzkopmzwyye.supabase.co; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mwbrsgwuldzkopmzwyye.supabase.co https://nominatim.openstreetmap.org https://msearch.gsi.go.jp https://mreversegeocoder.gsi.go.jp; img-src 'self' data: https://mwbrsgwuldzkopmzwyye.supabase.co; style-src 'self' 'unsafe-inline'">
 <title>投稿画面｜ええとこマップ</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=c0d4686c">
+<link rel="stylesheet" href="style.css?v=7fbea08b">
 </head>
 <body class="postpage">
 <p class="proto" id="proto" hidden>おためし：投稿はこのブラウザの中だけに残り、どこにも公開されません</p>
@@ -67,10 +67,27 @@
       <label><input type="checkbox" id="pGoshuin"> 御朱印あり</label>
     </div>
 
+    <label class="field"><span class="lb">お店のページ</span>
+      <input id="pLink" type="text" inputmode="url" maxlength="600" autocomplete="off" placeholder="食べログなどのURLを貼りつけ">
+      <small>なくてもOK。見る人が、押してそのページを開けます</small>
+    </label>
+
+    <div class="field where">
+      <span class="lb">場所 <b>必須</b></span>
+      <button type="button" id="wHere">📍 今いる場所にする</button>
+      <div class="find">
+        <input id="wText" type="text" maxlength="80" autocomplete="off" enterkeyhint="search" aria-label="場所の名前か住所" placeholder="場所の名前か、住所">
+        <button type="button" id="wFind">さがす</button>
+      </div>
+      <small>お店が出てこないときは、食べログなどにのっている住所を貼りつけてください。写真に撮影場所が残っていれば、自動で入ります</small>
+      <p id="wMsg" class="wmsg" role="status" hidden></p>
+      <div class="cands" id="wList"></div>
+    </div>
+
     <div class="field">
-      <label class="lb" for="pArea">地図 <b>必須</b></label>
+      <label class="lb" for="pArea">地図</label>
       <select id="pArea"></select>
-      <small id="posHelp">地図を押すと、そこにピンが立ちます。薄い点は、すでにある場所です</small>
+      <small id="posHelp">ピンがずれていたら、地図を押して直せます。薄い点は、すでにある場所です</small>
     </div>
     <div class="mapscroll" id="pScroll">
       <div class="map" id="pMap" tabindex="0" role="application" aria-label="ピンの位置。押すか、矢印キーで動かせます"></div>
@@ -94,14 +111,16 @@
     <p id="newsEmpty">まだコメントはありません。</p>
     <ul class="comments" id="news"></ul>
   </section>
+  <p class="tomap"><small>場所さがし：<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>／国土地理院</small></p>
   <p class="tomap"><button type="button" id="logout" class="fix">ログアウトする</button></p>
   </div>
 </main>
-<script src="photos.js?v=055da272"></script>
-<script src="spots.js?v=1f99c40a"></script>
+<script src="photos.js?v=624a4de5"></script>
+<script src="spots.js?v=09684c14"></script>
 <script src="config.js?v=dea8bf7a"></script>
-<script src="store.js?v=4a28afde"></script>
+<script src="store.js?v=f803a50f"></script>
 <script src="zoom.js?v=03f678ac"></script>
-<script src="post.js?v=03ddde4f"></script>
+<script src="where.js?v=e6f771da"></script>
+<script src="post.js?v=517a4890"></script>
 </body>
 </html>

@@ -184,6 +184,17 @@ function render() {
   $("empty").hidden = shown.length > 0;
   $("cards").replaceChildren(...shown.map(s => card(s, !a, () => openSpot(s))));
 }
+function linksOf(s) {
+  const list = [];
+  if (/^https:\/\//.test(s.link || "")) {
+    list.push([/^https:\/\/(s\.)?tabelog\.com\//.test(s.link) ? "🍴 食べログで見る" : "🔗 お店のページを見る", s.link]);
+  }
+  if (s.area && s.q !== "") {
+    const q = s.q || [s.name.replace(/（.*?）/g, ""), prefOf(s)].join(" ");
+    list.push(["🗺️ Googleマップで開く", `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`]);
+  }
+  return list;
+}
 
 function openSpot(s) {
   current = s;
@@ -194,6 +205,13 @@ function openSpot(s) {
     $(id).querySelector("p").textContent = text || "";
     $(id).hidden = !text;
   }
+  $("sLinks").replaceChildren(...linksOf(s).map(([text, url]) => {
+    const a = make("a", "", text);
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    return a;
+  }));
   $("sBadges").replaceChildren(make("span", s.type, typeName(s)),
     ...(s.maker ? [make("span", "maker", s.maker)] : []),
     ...(s.goshuin ? [make("span", "goshuin", "御朱印あり")] : []));

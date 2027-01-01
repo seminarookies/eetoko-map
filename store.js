@@ -86,10 +86,10 @@ const Store = (() => {
             added.push(path);
             paths.push(path);
           }
-          const { area, type, goshuin, name, note, history, x, y } = post;
+          const { area, type, goshuin, name, note, history, link, x, y } = post;
           await asOwner("/rest/v1/eetoko_posts?on_conflict=id", {
             method: "POST", headers: { Prefer: "resolution=merge-duplicates" },
-            body: { id, area, type, goshuin, name, note, history, x, y, photos: paths }
+            body: { id, area, type, goshuin, name, note, history, x, y, photos: paths, ...(link || old?.link ? { link } : {}) }
           });
         } catch (e) {
           if (e.kind !== "offline") await Promise.resolve(removeFiles(added)).catch(() => {});

@@ -51,8 +51,10 @@ $("pFiles").onchange = async e => {
   error("", "phMsg");
   setBusy(true);
   const room = MAX_PHOTOS - photos.length, bad = [];
+  let taken = null;
   for (const f of files.slice(0, room)) {
-    try { photos.push(await shrink(f)); } catch { bad.push(f.name); }
+    try { photos.push(await shrink(f)); } catch { bad.push(f.name); continue; }
+    if (!pos && !taken) taken = await Where.fromPhoto(f).catch(() => null);
   }
   setBusy(false);
   drawThumbs();
@@ -60,6 +62,7 @@ $("pFiles").onchange = async e => {
   if (bad.length) msg.push(`読み込めない写真がありました：${bad.join("、")}。JPEGかPNGの写真でお試しください。`);
   if (files.length > room) msg.push(`写真は${MAX_PHOTOS}枚までなので、入りきらない分は外しました。`);
   error(msg.join(" "), "phMsg");
+  if (taken && !pos) locate(async () => taken, "写真の撮影場所から、");
 };
 
 function drawThumbs() {
@@ -123,7 +126,55 @@ $("pMap").onkeydown = e => {
   const p = pos || { x: 50, y: 50 };
   place(p.x + d[0], p.y + d[1]);
 };
-$("pArea").onchange = () => { pos = null; drawMap(true); };
+$("pArea").onchange = () => { pos = null; seek++; wSay(); drawMap(true); };
+let seek = 0;
+function wSay(text) {
+  $("wMsg").textContent = text || "";
+  $("wMsg").hidden = !text;
+}
+async function locate(find, from) {
+  const turn = ++seek;
+  $("wList").replaceChildren();
+  wSay("場所を調べています…");
+  let r;
+  try { r = await Where.toMap(await find()); }
+  catch (e) {
+    if (turn === seek) wSay(e?.code === 1 ? "今いる場所を使う許可がありません。スマホの設定で、このブラウザの位置情報を許可してください。名前や住所でもさがせます。"
+      : e?.code ? "今いる場所が分かりませんでした。名前や住所でさがしてください。"
+      : "つながりませんでした。もう一度お試しください。地図を押しても、ピンを立てられます。");
+    return;
+  }
+  if (turn !== seek) return;
+  if (!r.area) {
+    wSay(!r.pref ? "日本の地図の外のようです。" : r.has ? `${r.pref}の${r.town}あたりですが、今ある${r.pref}の地図の外です。` : `${r.pref}の地図は、まだありません。`);
+    return;
+  }
+  $("pArea").value = r.area.id;
+  place(r.x, r.y);
+  drawMap(true);
+  wSay(`${from}${r.area.name}の地図${r.town ? `の「${r.town}」あたり` : ""}にピンを立てました。${r.rough ? "この地図は絵なので、だいたいの位置です。" : ""}ずれていたら、下の地図を押して直せます。`);
+}
+$("wHere").onclick = () => locate(Where.here, "今いる場所から、");
+async function findPlace() {
+  const text = $("wText").value.trim();
+  if (!text) { $("wText").focus(); return; }
+  const turn = ++seek;
+  $("wList").replaceChildren();
+  $("wFind").disabled = true;
+  wSay("さがしています…");
+  let list = null;
+  try { list = await Where.search(text); } catch { /* 下で知らせる */ }
+  $("wFind").disabled = false;
+  if (turn !== seek) return;
+  wSay(!list ? "つながりませんでした。もう一度お試しください。" : list.length ? "合っているものを押してください。" : "見つかりませんでした。住所でさがすと、見つかりやすくなります。");
+  $("wList").replaceChildren(...(list || []).map(p => {
+    const b = button("cand", "", () => locate(async () => p, ""));
+    b.append(make("strong", "", p.name), make("small", "", p.detail));
+    return b;
+  }));
+}
+$("wFind").onclick = findPlace;
+$("wText").onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); findPlace(); } };
 $("pName").oninput = () => { if (pos) drawMap(); };
 document.querySelectorAll("[name=type]").forEach(r => { r.onchange = () => { if (pos) drawMap(); }; });
 
@@ -138,6 +189,9 @@ function clearForm() {
   $("formTitle").textContent = "新しい投稿";
   $("pSend").textContent = "投稿する";
   $("pCancel").hidden = true;
+  seek++;
+  wSay();
+  $("wList").replaceChildren();
   error();
   error("", "phMsg");
   drawThumbs();
@@ -149,16 +203,18 @@ $("pForm").onsubmit = async e => {
   if (busy) return;
   const name = $("pName").value.trim();
   const missing = [
-    !photos.length && "写真", !name && "名前", !type() && "種類", !pos && "地図の位置"
+    !photos.length && "写真", !name && "名前", !type() && "種類", !pos && "場所"
   ].filter(Boolean);
   if (missing.length) { error(`まだ入っていません：${missing.join("、")}`); return; }
+  const raw = $("pLink").value.trim(), link = raw.match(/https:\/\/[^\s"<>]+/)?.[0] || "";
+  if (raw && (!link || link.length > 300)) { error("お店のページは、https:// で始まるURLを貼りつけてください"); return; }
   error();
   setBusy(true);
   const isEdit = !!editing;
   const post = {
     id: editing?.id || draft,
     area: $("pArea").value, type: type(), goshuin: $("pGoshuin").checked,
-    name, note: $("pNote").value.trim(), history: $("pHistory").value.trim(), photos: [...photos], ...pos
+    name, note: $("pNote").value.trim(), history: $("pHistory").value.trim(), link, photos: [...photos], ...pos
   };
   const label = $("pSend").textContent;
   $("pSend").textContent = "送っています…";
@@ -191,6 +247,7 @@ function edit(p) {
   $("pName").value = p.name;
   $("pNote").value = p.note;
   $("pHistory").value = p.history || "";
+  $("pLink").value = p.link || "";
   $("pGoshuin").checked = p.goshuin;
   $("pArea").value = p.area;
   document.querySelector(`[name=type][value=${p.type}]`).checked = true;

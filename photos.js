@@ -119,6 +119,9 @@ const PHOTOS = {
   "makinoudon": [
     "photos/makinoudon-IMG_4982.jpg"
   ],
+  "nanashima": [
+    "photos/nanashima-IMG_7361.jpg"
+  ],
   "wakayama": [
     "photos/wakayama-IMG_0844.jpg",
     "photos/wakayama-IMG_0842.jpg",
@@ -135,7 +138,8 @@ const PHOTOS = {
   ],
   "jingu": [
     "photos/jingu-IMG_0825.jpg",
-    "photos/jingu-IMG_0826.jpg"
+    "photos/jingu-IMG_0826.jpg",
+    "photos/jingu-IMG_0490.jpg"
   ],
   "niigata": [
     "photos/niigata-niigata-03.jpg"
@@ -160,6 +164,9 @@ const PHOTOS = {
   "mikisa": [
     "photos/mikisa-miki-02.jpg",
     "photos/mikisa-miki-01.jpg"
+  ],
+  "akojo": [
+    "photos/akojo-akojo-7581.jpg"
   ],
   "heiemon": [
     "photos/heiemon-IMG_0495.jpg"
@@ -328,7 +335,9 @@ const PHOTOS = {
   ],
   "ajihiro": [
     "photos/ajihiro-IMG_2641.jpg",
-    "photos/ajihiro-IMG_2640.jpg"
+    "photos/ajihiro-IMG_2640.jpg",
+    "photos/ajihiro-IMG_8986.jpg",
+    "photos/ajihiro-IMG_8984.jpg"
   ],
   "ryoma": [
     "photos/ryoma-IMG_5151.jpg",
@@ -352,7 +361,9 @@ const PHOTOS = {
   ],
   "sake-yamamoto": [
     "photos/sake-yamamoto-IMG_2889.jpg",
-    "photos/sake-yamamoto-IMG_2888.jpg"
+    "photos/sake-yamamoto-IMG_2888.jpg",
+    "photos/sake-yamamoto-IMG_9259.jpg",
+    "photos/sake-yamamoto-IMG_9260.jpg"
   ],
   "sake-hinotori": [
     "photos/sake-hinotori-IMG_4291.jpg"
@@ -367,5 +378,258 @@ const PHOTOS = {
   "sake-mugen": [
     "photos/sake-mugen-IMG_3473.jpg",
     "photos/sake-mugen-IMG_3472.jpg"
+  ],
+  "sake-yamahai": [
+    "photos/sake-yamahai-IMG_7025.jpg",
+    "photos/sake-yamahai-IMG_9082.jpg"
+  ],
+  "sake-hiraizumi27": [
+    "photos/sake-hiraizumi27-IMG_0399.jpg"
+  ],
+  "sake-maruhi77": [
+    "photos/sake-maruhi77-514E292E-2B57-46FD-BA02-E3B66561A75F.jpg",
+    "photos/sake-maruhi77-IMG_8081.jpg"
+  ],
+  "sake-hiten": [
+    "photos/sake-hiten-IMG_8575.jpg"
+  ],
+  "sake-ippaku": [
+    "photos/sake-ippaku-IMG_7621.jpg"
+  ],
+  "sake-saturday": [
+    "photos/sake-saturday-IMG_0175.jpg"
+  ],
+  "sake-no6": [
+    "photos/sake-no6-IMG_1735.jpg"
+  ],
+  "sake-kai": [
+    "photos/sake-kai-IMG_6750.jpg"
+  ],
+  "sake-kametaru": [
+    "photos/sake-kametaru-IMG_0401.jpg"
+  ],
+  "sake-aikame": [
+    "photos/sake-aikame-IMG_5575.jpg"
+  ],
+  "sake-rz55": [
+    "photos/sake-rz55-IMG_5559.jpg"
+  ],
+  "sake-hiyaoroshi": [
+    "photos/sake-hiyaoroshi-IMG_1434.jpg"
+  ],
+  "sake-jikagumi": [
+    "photos/sake-jikagumi-IMG_9305.jpg"
+  ],
+  "sake-muatsu": [
+    "photos/sake-muatsu-IMG_7065.jpg"
+  ],
+  "sake-wakimizu": [
+    "photos/sake-wakimizu-IMG_8075.jpg",
+    "photos/sake-wakimizu-IMG_8025.jpg"
+  ],
+  "sake-harurokugo": [
+    "photos/sake-harurokugo-IMG_8221.jpg"
+  ],
+  "sake-pureblack": [
+    "photos/sake-pureblack-IMG_8001.jpg",
+    "photos/sake-pureblack-IMG_8190.jpg"
+  ],
+  "sake-tenka": [
+    "photos/sake-tenka-IMG_8147.jpg"
+  ],
+  "sake-kurukuru": [
+    "photos/sake-kurukuru-IMG_9526.jpg"
+  ],
+  "sake-nanbu": [
+    "photos/sake-nanbu-IMG_9167.jpg"
+  ],
+  "sake-okami": [
+    "photos/sake-okami-IMG_0449.jpg"
+  ],
+  "sake-eikun": [
+    "photos/sake-eikun-IMG_8159.jpg"
+  ],
+  "sake-eikunmuatsu": [
+    "photos/sake-eikunmuatsu-IMG_8693.jpg"
+  ],
+  "sake-shirakiku": [
+    "photos/sake-shirakiku-IMG_8310.jpg"
+  ],
+  "sake-kiippon": [
+    "photos/sake-kiippon-IMG_9171.jpg"
+  ],
+  "sake-taka": [
+    "photos/sake-taka-IMG_8408.jpg"
+  ],
+  "sake-dassai": [
+    "photos/sake-dassai-IMG_8409.jpg"
+  ],
+  "sake-toyobijin": [
+    "photos/sake-toyobijin-IMG_8576.jpg"
+  ],
+  "sake-tatsunoo": [
+    "photos/sake-tatsunoo-IMG_9137.jpg"
+  ],
+  "sake-hibiki": [
+    "photos/sake-hibiki-IMG_8855.jpg"
+  ],
+  "sake-yamazaki": [
+    "photos/sake-yamazaki-IMG_8114.jpg"
+  ],
+  "sake-hakushu": [
+    "photos/sake-hakushu-IMG_7295.jpg"
+  ],
+  "sake-yoichi": [
+    "photos/sake-yoichi-IMG_9303.jpg"
+  ],
+  "sake-iwai": [
+    "photos/sake-iwai-IMG_0012.jpg"
+  ],
+  "sake-chingu": [
+    "photos/sake-chingu-IMG_3885.jpg"
+  ],
+  "gunkanjima": [
+    "photos/gunkanjima-IMG_5161.jpg",
+    "photos/gunkanjima-IMG_5166.jpg",
+    "photos/gunkanjima-IMG_5164.jpg"
+  ],
+  "heiwa": [
+    "photos/heiwa-IMG_5171.jpg"
+  ],
+  "ginsui": [
+    "photos/ginsui-IMG_5151.jpg"
+  ],
+  "sakyu": [
+    "photos/sakyu-IMG_6351.jpg",
+    "photos/sakyu-IMG_6347.jpg"
+  ],
+  "mizuki": [
+    "photos/mizuki-IMG_6341.jpg",
+    "photos/mizuki-IMG_6337.jpg",
+    "photos/mizuki-IMG_6338.jpg"
+  ],
+  "izumotaisha": [
+    "photos/izumotaisha-F6C7943F-A5BB-44C8-B6D8-2292ADA81BC5.jpg",
+    "photos/izumotaisha-IMG_6295.jpg"
+  ],
+  "tanakaya": [
+    "photos/tanakaya-IMG_6291.jpg"
+  ],
+  "tsunoshima": [
+    "photos/tsunoshima-IMG_8352.jpg"
+  ],
+  "motonosumi": [
+    "photos/motonosumi-IMG_8353.jpg",
+    "photos/motonosumi-IMG_8359.jpg"
+  ],
+  "yasutomiya": [
+    "photos/yasutomiya-IMG_8401.jpg"
+  ],
+  "okamoto": [
+    "photos/okamoto-390A31A3-937D-4426-BBE2-1F94B29722A7.jpg",
+    "photos/okamoto-D6812BA7-6EE8-47A1-8ED9-67243C9FB7C6.jpg"
+  ],
+  "yamazaki": [
+    "photos/yamazaki-IMG_8847.jpg",
+    "photos/yamazaki-IMG_8830.jpg",
+    "photos/yamazaki-IMG_8833.jpg"
+  ],
+  "toriasobi": [
+    "photos/toriasobi-599044821.717134.jpg"
+  ],
+  "stadium": [
+    "photos/stadium-IMG_8418.jpg"
+  ],
+  "genbaku": [
+    "photos/genbaku-IMG_8425.jpg",
+    "photos/genbaku-IMG_8428.jpg"
+  ],
+  "yamato": [
+    "photos/yamato-IMG_8448.jpg",
+    "photos/yamato-IMG_8447.jpg"
+  ],
+  "sobanosato": [
+    "photos/sobanosato-IMG_0418.jpg",
+    "photos/sobanosato-IMG_0413.jpg"
+  ],
+  "tojinbo": [
+    "photos/tojinbo-IMG_0434.jpg",
+    "photos/tojinbo-IMG_0432.jpg"
+  ],
+  "dino": [
+    "photos/dino-IMG_0465.jpg"
+  ],
+  "nobunaga": [
+    "photos/nobunaga-8B889A14-752A-4614-BCCC-D99E51762517.jpg"
+  ],
+  "daibutsu": [
+    "photos/daibutsu-IMG_6520.jpg",
+    "photos/daibutsu-IMG_6517.jpg"
+  ],
+  "kofukuji": [
+    "photos/kofukuji-IMG_6513.jpg"
+  ],
+  "suzakumon": [
+    "photos/suzakumon-IMG_6510.jpg"
+  ],
+  "yamasa": [
+    "photos/yamasa-IMG_7918.jpg"
+  ],
+  "atsumi": [
+    "photos/atsumi-IMG_7920.jpg",
+    "photos/atsumi-IMG_7919.jpg"
+  ],
+  "manga": [
+    "photos/manga-IMG_7927.jpg",
+    "photos/manga-IMG_7928.jpg",
+    "photos/manga-IMG_7930.jpg",
+    "photos/manga-IMG_7923.jpg",
+    "photos/manga-IMG_7924.jpg",
+    "photos/manga-IMG_7935.jpg"
+  ],
+  "oishi": [
+    "photos/oishi-IMG_7587.jpg",
+    "photos/oishi-IMG_7584.jpg",
+    "photos/oishi-IMG_7588.jpg"
+  ],
+  "akoeki": [
+    "photos/akoeki-IMG_7577.jpg",
+    "photos/akoeki-IMG_7575.jpg"
+  ],
+  "toshogu": [
+    "photos/toshogu-IMG_5674.jpg",
+    "photos/toshogu-IMG_5659.jpg",
+    "photos/toshogu-IMG_5664.jpg",
+    "photos/toshogu-IMG_5672.jpg"
+  ],
+  "portoeuropa": [
+    "photos/portoeuropa-IMG_3092.jpg",
+    "photos/portoeuropa-IMG_3090.jpg"
+  ],
+  "kuroshio": [
+    "photos/kuroshio-IMG_3097.jpg",
+    "photos/kuroshio-IMG_3096.jpg",
+    "photos/kuroshio-IMG_3095.jpg",
+    "photos/kuroshio-IMG_3098.jpg",
+    "photos/kuroshio-IMG_3093.jpg"
+  ],
+  "kuroshioonsen": [
+    "photos/kuroshioonsen-IMG_3099.jpg"
+  ],
+  "keyaki": [
+    "photos/keyaki-IMG_3102.jpg"
+  ],
+  "wakayamajo": [
+    "photos/wakayamajo-IMG_3105.jpg",
+    "photos/wakayamajo-IMG_3103.jpg",
+    "photos/wakayamajo-IMG_3104.jpg"
+  ],
+  "kushiworld": [
+    "photos/kushiworld-IMG_3101.jpg",
+    "photos/kushiworld-IMG_3100.jpg"
+  ],
+  "beermuseum": [
+    "photos/beermuseum-IMG_1407.jpg",
+    "photos/beermuseum-IMG_1405.jpg"
   ]
 };
