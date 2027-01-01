@@ -208,9 +208,11 @@ function guessTopic() {
   if (topicSet) return;
   const n = $("pName").value.trim();
   $("pTopic").value = /城跡?$/.test(n) ? "castle" : /(寺|不動尊|観音)$/.test(n) ? "temple"
-    : /(神社|神宮|大社|天満宮|八幡宮|東照宮)$/.test(n) ? "shrine" : "";
+    : /(神社|神宮|大社|天満宮|八幡宮|東照宮)$/.test(n) ? "shrine"
+    : type() !== "place" && /ラーメン|らーめん|らぁめん|らぁ麺|うどん|そば|蕎麦|麺|そうめん|ちゃんぽん/.test(n) ? "noodle" : "";
 }
 $("pName").addEventListener("input", guessTopic);
+document.querySelectorAll("[name=type]").forEach(r => r.addEventListener("change", guessTopic));
 
 $("pForm").onsubmit = async e => {
   e.preventDefault();

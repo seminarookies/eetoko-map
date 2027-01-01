@@ -118,11 +118,15 @@ form button{background:var(--yellow)}
 #oMap{width:100%;min-width:0;max-width:640px;margin:14px auto 0;border:3px solid var(--ink);border-radius:16px;overflow:hidden}
 .where:has(~#oishii:not([hidden])) h2{font-size:min(4.5vw,20px);white-space:nowrap}
 #oMap .pin .label{font-size:min(3.2vw,12px)}
-.topages::before{content:"";order:1;flex-basis:100%;height:0;margin-top:-10px}
-.topages .tosake{order:2}
-.topages .tosake.wide{order:0}
+/* 特集は1つずつ1行に、テーマのボタンはその下にまとめる */
+.topages::before,.topages::after{content:"";order:1;flex-basis:100%;height:0;margin-top:-10px}
+.topages::after{order:3}
+.topages .tosake{order:4}
+.topages .oishii{order:0}
+.topages .noodle{order:2}
 #topic .japan{width:100%;border:3px solid var(--ink);border-radius:16px;margin-top:14px}
 #topic .japan text{font-size:38px}
+.japan .hit{fill:transparent;cursor:pointer}
 #topic .filters{padding-bottom:14px}
 
 /* 大きな写真 */

@@ -4,7 +4,7 @@ const Store = (() => {
   const write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* 保存できなくても続ける */ } };
   const toSpot = p => ({
     ...p,
-    icon: { castle: "🏯", temple: "🙏", shrine: "⛩️" }[p.topic] || (p.type === "food" ? "🍽️" : "📍"),
+    icon: { castle: "🏯", temple: "🙏", shrine: "⛩️", noodle: "🍜" }[p.topic] || (p.type === "food" ? "🍽️" : "📍"),
     labelBelow: p.y < 22 // 地図の上端では、名前をピンの下に出す
   });
   const common = { toSpot, name: () => read("eetoko.name") || "", setName: n => write("eetoko.name", n) };

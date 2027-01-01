@@ -6,7 +6,8 @@ const FILTERS = [
   { id: "goshuin", label: "御朱印", test: s => s.goshuin }
 ];
 const PAGES = {
-  oishii: { icon: "🍜", name: "高槻・島本 おいしいもんマップ", unit: "軒", test: s => s.type === "food" && OISHII.areas.includes(s.area) },
+  oishii: { icon: "🍽️", name: "高槻・島本 おいしいもんマップ", unit: "軒", test: s => s.type === "food" && OISHII.areas.includes(s.area) },
+  noodle: { icon: "🍜", name: "旅先で出会った麺類", unit: "軒", test: s => s.topic === "noodle" && !OISHII.areas.includes(s.area), filters: [], tap: true },
   castle: { icon: "🏯", name: "お城", unit: "城", test: s => s.topic === "castle", filters: [] },
   temple: { icon: "🙏", name: "お寺・神社と御朱印", unit: "か所", test: s => ["temple", "shrine"].includes(s.topic) || s.goshuin, filters: [
     { id: "all", label: "すべて", test: () => true },
@@ -100,7 +101,7 @@ function goPref(name, list = SPOTS) {
   if (s) go(s.area);
   else $("hint").textContent = `${name}${suffix(name)}は、まだこれから。行ったら色が付きます`;
 }
-function japan(spots = SPOTS, pick = goPref, icon = "") {
+function japan(spots = SPOTS, pick = goPref, icon = "", tap = false) {
   const el = (tag, at) => {
     const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const k in at) e.setAttribute(k, at[k]);
@@ -118,7 +119,13 @@ function japan(spots = SPOTS, pick = goPref, icon = "") {
     const [x, y] = p.at || p.c;
     const t = el("text", { x, y });
     t.textContent = icon || p.name;
-    return p.at ? [el("path", { d: `M${p.c}L${p.at}`, class: "lead" }), t] : [t];
+    const all = p.at ? [el("path", { d: `M${p.c}L${p.at}`, class: "lead" }), t] : [t];
+    if (tap) { // 絵そのものも、指で押せる大きさにする
+      const hit = el("circle", { cx: x, cy: y, r: 42, class: "hit" });
+      hit.onclick = () => pick(p.name);
+      all.push(hit);
+    }
+    return all;
   }));
   return svg;
 }
@@ -216,7 +223,7 @@ function renderTopic(p) {
   $("tMap").replaceChildren(japan(list, name => {
     const here = list.filter(s => prefOf(s) === name);
     if (here.length > 1) openGroup(here); else openSpot(here[0]);
-  }, p.icon));
+  }, p.icon, p.tap));
   $("tFilters").hidden = !f;
   chips($("tFilters"), p.filters, f?.id, id => { topicFilter = id; render(); });
   $("tEmpty").hidden = list.length > 0;
@@ -235,7 +242,7 @@ function render() {
   $("hero").classList.toggle("top", top);
   if (top) $("prefs").before($("filters")); else $("areaBody").before($("filters"));
   $("toPages").replaceChildren(...Object.entries(PAGES).map(([id, p]) => {
-    const b = make("button", id === "oishii" ? "tosake wide" : "tosake", `${p.icon} ${p.name}　${listOf(id).length}${p.unit}`);
+    const b = make("button", ["oishii", "noodle"].includes(id) ? `tosake ${id}` : "tosake", `${p.icon} ${p.name}　${listOf(id).length}${p.unit}`);
     b.type = "button";
     b.onclick = () => go(id);
     return b;
