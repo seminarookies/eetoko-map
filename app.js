@@ -5,9 +5,20 @@ const FILTERS = [
   { id: "food", label: "おいしいもん", test: s => s.type === "food" },
   { id: "goshuin", label: "御朱印", test: s => s.goshuin }
 ];
+const PAGES = {
+  castle: { icon: "🏯", name: "お城", unit: "城", test: s => s.topic === "castle", filters: [] },
+  temple: { icon: "🙏", name: "お寺・神社と御朱印", unit: "か所", test: s => ["temple", "shrine"].includes(s.topic) || s.goshuin, filters: [
+    { id: "all", label: "すべて", test: () => true },
+    { id: "temple", label: "お寺", test: s => s.topic === "temple" },
+    { id: "shrine", label: "神社", test: s => s.topic === "shrine" },
+    { id: "goshuin", label: "御朱印", test: s => s.goshuin }
+  ] },
+  sake: { icon: "🍶", name: "うまい酒", unit: "本" }
+};
+const listOf = id => id === "sake" ? SAKE : SPOTS.filter(PAGES[id].test);
 const $ = id => document.getElementById(id);
 let reacts = {};
-let area = null, sake = false, filter = "all", current = null;
+let area = null, page = null, topicFilter = "all", filter = "all", current = null;
 
 function make(tag, cls, text) {
   const e = document.createElement(tag);
@@ -37,7 +48,7 @@ function go(id) { location.hash = id || ""; }
 function readHash() {
   const id = location.hash.slice(1);
   area = areaOf(id) ? id : null;
-  sake = id === "sake"; // 「うまい酒」のページ
+  page = Object.hasOwn(PAGES, id) ? id : null;
 }
 
 function pin(cls, x, y, label, icon, onclick) {
@@ -85,24 +96,24 @@ function goPref(name, list = SPOTS) {
   if (s) go(s.area);
   else $("hint").textContent = `${name}${suffix(name)}は、まだこれから。行ったら色が付きます`;
 }
-function japan() {
+function japan(spots = SPOTS, pick = goPref, icon = "") {
   const el = (tag, at) => {
     const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
     for (const k in at) e.setAttribute(k, at[k]);
     return e;
   };
-  const been = new Set(SPOTS.map(prefOf));
+  const been = new Set(spots.map(prefOf));
   const svg = el("svg", { viewBox: `0 0 ${JAPAN.w} ${JAPAN.h}`, "aria-hidden": "true" });
   svg.append(el("path", { d: "M20 330H300L390 240V130", class: "inset" }));
   const order = [...PREFS].sort((a, b) => been.has(a.name) - been.has(b.name)); // 色付きの枠線を上に
   svg.append(...order.map(p => {
     const e = el("path", { d: p.d, class: been.has(p.name) ? "been" : "yet" });
-    e.onclick = () => goPref(p.name);
+    if (!icon || been.has(p.name)) e.onclick = () => pick(p.name);
     return e;
   }), ...PREFS.filter(p => been.has(p.name)).flatMap(p => {
     const [x, y] = p.at || p.c;
     const t = el("text", { x, y });
-    t.textContent = p.name;
+    t.textContent = icon || p.name;
     return p.at ? [el("path", { d: `M${p.c}L${p.at}`, class: "lead" }), t] : [t];
   }));
   return svg;
@@ -122,26 +133,51 @@ function card(s, withArea, onclick) {
   c.onclick = onclick;
   return c;
 }
-function bottle(s) {
+function bottle(s, text) {
   const b = make("button", "bottle");
   b.type = "button";
   const img = make("img");
   img.src = s.photos[0].src;
   img.alt = "";
-  b.append(img, make("strong", "", s.name), make("small", "", `${s.kind}・${s.maker}`));
+  b.append(img, make("strong", "", s.name), make("small", "", text));
   if (Store) b.append(make("span", "num", `♥ ${react(s).likes}　💬 ${react(s).comments}`));
   b.onclick = () => openSpot(s);
   return b;
 }
+const prefNo = s => PREFS.findIndex(p => p.name === prefOf(s));
+function renderTopic(p) {
+  const f = p.filters.find(v => v.id === topicFilter) || p.filters[0];
+  const list = listOf(page).filter(s => !f || f.test(s)).sort((a, b) => prefNo(a) - prefNo(b));
+  $("tMap").style.aspectRatio = `${JAPAN.w}/${JAPAN.h}`;
+  $("tMap").replaceChildren(japan(list, name => {
+    const here = list.filter(s => prefOf(s) === name);
+    if (here.length > 1) openGroup(here); else openSpot(here[0]);
+  }, p.icon));
+  $("tFilters").hidden = !f;
+  chips($("tFilters"), p.filters, f?.id, id => { topicFilter = id; render(); });
+  $("tEmpty").hidden = list.length > 0;
+  $("tCards").replaceChildren(...list.map(s => bottle(s, [
+    prefOf(s), { temple: "お寺", shrine: "神社" }[s.topic], s.no100 && `日本100名城 ${s.no100}番`, s.goshuin && "📖御朱印"
+  ].filter(Boolean).join("・"))));
+}
 
 function render() {
-  $("sake").hidden = !sake;
-  $("toSake").hidden = sake || !!area;
-  if (sake) {
+  $("sake").hidden = page !== "sake";
+  $("topic").hidden = !page || page === "sake";
+  $("toPages").hidden = !!page || !!area;
+  $("toPages").replaceChildren(...Object.entries(PAGES).map(([id, p]) => {
+    const b = make("button", "tosake", `${p.icon} ${p.name}　${listOf(id).length}${p.unit}`);
+    b.type = "button";
+    b.onclick = () => go(id);
+    return b;
+  }));
+  if (page) {
+    const p = PAGES[page];
     $("back").hidden = false;
-    $("place").textContent = `🍶 うまい酒　${SAKE.length}本`;
+    $("place").textContent = `${p.icon} ${p.name}　${listOf(page).length}${p.unit}`;
     for (const id of ["count", "areas", "filters", "areaBody", "soon"]) $(id).hidden = true;
-    $("bottles").replaceChildren(...SAKE.map(bottle));
+    if (page === "sake") $("bottles").replaceChildren(...SAKE.map(s => bottle(s, `${s.kind}・${s.maker}`)));
+    else renderTopic(p);
     return;
   }
   const a = area && areaOf(area), r = area && regionOf(area);
@@ -151,8 +187,9 @@ function render() {
 
   $("back").hidden = !a;
   $("place").textContent = a ? r.name : "日本地図";
-  $("areas").hidden = !r || r.areas.length < 2;
-  chips($("areas"), r ? r.areas.map(id => ({ id, label: areaOf(id).name + (areaOf(id).ready ? "" : "（準備中）") })) : [],
+  const tabs = r ? r.areas.filter(id => id === area || SPOTS.some(s => s.area === id)) : [];
+  $("areas").hidden = tabs.length < 2;
+  chips($("areas"), r ? tabs.map(id => ({ id, label: areaOf(id).name + (areaOf(id).ready ? "" : "（準備中）") })) : [],
     area, id => { go(id); area = id; render(); });
   chips($("filters"), FILTERS, filter, id => { filter = id; render(); });
   $("areaBody").hidden = !ready;
@@ -214,13 +251,19 @@ function openSpot(s) {
   }));
   $("sBadges").replaceChildren(make("span", s.type, typeName(s)),
     ...(s.maker ? [make("span", "maker", s.maker)] : []),
+    ...(s.no100 ? [make("span", "maker", `日本100名城 ${s.no100}番`)] : []),
     ...(s.goshuin ? [make("span", "goshuin", "御朱印あり")] : []));
-  $("sPhotos").replaceChildren(...s.photos.map(p => {
+  $("sPhotos").replaceChildren(...s.photos.map((p, i) => {
     if (p.src) { // 投稿された本物の写真
       const img = make("img", "shot");
       img.src = p.src;
       img.alt = `${s.name}の写真`;
-      return img;
+      const b = make("button", "big");
+      b.type = "button";
+      b.setAttribute("aria-label", `${s.name}の写真 ${i + 1}枚目を大きく見る`);
+      b.append(img);
+      b.onclick = () => openPhotos(s, i);
+      return b;
     }
     const d = make("div", "photo");
     d.append(make("span", "", p.includes("御朱印") ? "📖" : s.icon), make("small", "", `仮：${p}`));
@@ -238,6 +281,26 @@ function openSpot(s) {
   $("sheet").showModal();
   $("sheet").scrollTop = 0;
 }
+function openPhotos(s, i) {
+  $("vReel").replaceChildren(...s.photos.filter(p => p.src).map((p, n) => {
+    const img = make("img");
+    img.src = p.src;
+    img.alt = `${s.name}の写真 ${n + 1}枚目`;
+    return img;
+  }));
+  $("viewer").showModal();
+  $("vReel").scrollTo({ left: i * $("vReel").clientWidth });
+  photoAt();
+}
+const photoNow = () => Math.round($("vReel").scrollLeft / ($("vReel").clientWidth || 1));
+function photoAt() {
+  const n = $("vReel").children.length, i = photoNow();
+  $("vNum").textContent = `${i + 1} / ${n}`;
+  $("vNum").hidden = n < 2;
+  $("vPrev").hidden = i < 1;
+  $("vNext").hidden = i >= n - 1;
+}
+const turn = d => $("vReel").scrollTo({ left: (photoNow() + d) * $("vReel").clientWidth });
 
 function sorryAt(text) {
   $("cMsg").textContent = text;
@@ -313,15 +376,30 @@ addEventListener("resize", redrawPins);
 $("gClose").onclick = () => $("group").close();
 $("group").onclick = e => { if (e.target === $("group")) $("group").close(); };
 $("back").onclick = () => go("");
-$("toSake").textContent = `🍶 うまい酒のページへ（${SAKE.length}本）`;
-$("toSake").onclick = () => go("sake");
+$("vReel").onscroll = photoAt;
+$("vPrev").onclick = () => turn(-1);
+$("vNext").onclick = () => turn(1);
+$("vClose").onclick = () => $("viewer").close();
+$("viewer").onclick = e => { if (e.target.tagName !== "BUTTON") $("viewer").close(); };
+$("viewer").onkeydown = e => {
+  const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (d) { e.preventDefault(); turn(d); }
+};
+function toPins() {
+  const list = SPOTS.filter(s => s.area === area);
+  if (!area || areaOf(area).start !== undefined) return;
+  const mid = k => list.length ? list.reduce((n, s) => n + s[k], 0) / list.length / 100 : .5;
+  zoom.center(mid("x"), mid("y"));
+}
 function show() {
+  if ($("viewer").open) $("viewer").close();
   if ($("sheet").open) $("sheet").close();
   if ($("group").open) $("group").close();
   readHash();
   render();
   const m = $("mapscroll");
   zoom.reset(area && areaOf(area).zoom);
+  if (area && areaOf(area).start === undefined) { toPins(); scrollTo(0, 0); return; }
   m.scrollTop = area ? (m.scrollHeight - m.clientHeight) * (areaOf(area).startY ?? 0) : 0;
   m.scrollLeft = area ? (m.scrollWidth - m.clientWidth) * (areaOf(area).start ?? 0) : 0;
   scrollTo(0, 0);
@@ -330,6 +408,6 @@ addEventListener("hashchange", show);
 addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
 show();
 if (Store) {
-  Store.posts().then(list => { SPOTS.push(...list.filter(p => areaOf(p.area)).map(Store.toSpot)); render(); }).catch(() => {});
+  Store.posts().then(list => { SPOTS.push(...list.filter(p => areaOf(p.area)).map(Store.toSpot)); render(); toPins(); }).catch(() => {});
   Store.reactions().then(r => { reacts = { ...r, ...reacts }; render(); }).catch(() => {});
 }

@@ -4,7 +4,7 @@ const Store = (() => {
   const write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch { /* 保存できなくても続ける */ } };
   const toSpot = p => ({
     ...p,
-    icon: p.type === "food" ? "🍽️" : "📍",
+    icon: { castle: "🏯", temple: "🙏", shrine: "⛩️" }[p.topic] || (p.type === "food" ? "🍽️" : "📍"),
     labelBelow: p.y < 22 // 地図の上端では、名前をピンの下に出す
   });
   const common = { toSpot, name: () => read("eetoko.name") || "", setName: n => write("eetoko.name", n) };
@@ -86,10 +86,10 @@ const Store = (() => {
             added.push(path);
             paths.push(path);
           }
-          const { area, type, goshuin, name, note, history, link, x, y } = post;
+          const { area, type, topic, goshuin, name, note, history, link, x, y } = post;
           await asOwner("/rest/v1/eetoko_posts?on_conflict=id", {
             method: "POST", headers: { Prefer: "resolution=merge-duplicates" },
-            body: { id, area, type, goshuin, name, note, history, x, y, photos: paths, ...(link || old?.link ? { link } : {}) }
+            body: { id, area, type, goshuin, name, note, history, x, y, photos: paths, ...(link || old?.link ? { link } : {}), ...(topic || old?.topic ? { topic } : {}) }
           });
         } catch (e) {
           if (e.kind !== "offline") await Promise.resolve(removeFiles(added)).catch(() => {});

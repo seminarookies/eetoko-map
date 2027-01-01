@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mwbrsgwuldzkopmzwyye.supabase.co; img-src 'self' data: https://mwbrsgwuldzkopmzwyye.supabase.co; style-src 'self' 'unsafe-inline'">
 <title>ええとこマップ</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=7fbea08b">
+<link rel="stylesheet" href="style.css?v=5b317889">
 </head>
 <body>
 <p class="proto" id="proto" hidden>おためし：このMacの中だけで見られます。いいねとコメントも、このブラウザの中だけに残ります</p>
@@ -22,7 +22,7 @@
     <h2 id="place"></h2>
   </div>
   <p class="count" id="count"></p>
-  <button type="button" class="tosake" id="toSake"></button>
+  <nav class="topages" id="toPages" aria-label="テーマのページ"></nav>
   <nav class="areas" id="areas" aria-label="詳しい地図の切り替え"></nav>
   <div class="filters" id="filters" role="group" aria-label="絞り込み"></div>
   <div id="areaBody">
@@ -41,6 +41,13 @@
     <p class="hint">写真を押すと、くわしく見られます</p>
     <div class="bottles" id="bottles"></div>
     <p class="hint">お酒は20歳になってから</p>
+  </section>
+  <section class="sake" id="topic" aria-labelledby="place" hidden>
+    <div class="map japan" id="tMap"></div>
+    <p class="hint">色の付いた県か、写真を押すと、くわしく見られます</p>
+    <div class="filters" id="tFilters" role="group" aria-label="絞り込み"></div>
+    <p class="hint" id="tEmpty" hidden>まだありません。これから足していきます。</p>
+    <div class="bottles" id="tCards"></div>
   </section>
   <p class="soon" id="soon" hidden></p>
 </main>
@@ -79,12 +86,19 @@
     </form>
   </section>
 </dialog>
-<script src="photos.js?v=624a4de5"></script>
+<dialog id="viewer" aria-label="大きな写真">
+  <div class="reel" id="vReel"></div>
+  <button type="button" class="vx" id="vClose" aria-label="とじる">×</button>
+  <button type="button" class="vp" id="vPrev" aria-label="前の写真">‹</button>
+  <button type="button" class="vn" id="vNext" aria-label="次の写真">›</button>
+  <p id="vNum"></p>
+</dialog>
+<script src="photos.js?v=e6863602"></script>
 <script src="prefs.js?v=d2663c41"></script>
-<script src="spots.js?v=09684c14"></script>
+<script src="spots.js?v=a16074e6"></script>
 <script src="config.js?v=dea8bf7a"></script>
-<script src="store.js?v=f803a50f"></script>
+<script src="store.js?v=4c903528"></script>
 <script src="zoom.js?v=03f678ac"></script>
-<script src="app.js?v=3a3dd707"></script>
+<script src="app.js?v=f947a126"></script>
 </body>
 </html>

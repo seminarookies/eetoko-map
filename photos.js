@@ -177,7 +177,8 @@ const PHOTOS = {
   ],
   "ogaya": [
     "photos/ogaya-IMG_0088.jpg",
-    "photos/ogaya-IMG_0087.jpg"
+    "photos/ogaya-IMG_0087.jpg",
+    "photos/ogaya-line4.jpg"
   ],
   "godzilla": [
     "photos/godzilla-IMG_0113.jpg",
@@ -186,9 +187,25 @@ const PHOTOS = {
   "yosuke": [
     "photos/yosuke-IMG_0024.jpg"
   ],
+  "namahage2": [
+    "photos/namahage2-line5.jpg"
+  ],
   "mugonkan": [
     "photos/mugonkan-IMG_0212.jpg",
-    "photos/mugonkan-IMG_0213.jpg"
+    "photos/mugonkan-IMG_0213.jpg",
+    "photos/mugonkan-line2.jpg"
+  ],
+  "kurano": [
+    "photos/kurano-line1.jpg"
+  ],
+  "wappara": [
+    "photos/wappara-line5.jpg"
+  ],
+  "daio": [
+    "photos/daio-line4.jpg"
+  ],
+  "ogizawa": [
+    "photos/ogizawa-line7.jpg"
   ],
   "kurobe": [
     "photos/kurobe-IMG_0156.jpg",
@@ -222,9 +239,11 @@ const PHOTOS = {
   ],
   "escon": [
     "photos/escon-IMG_7362.jpg",
+    "photos/escon-IMG_7370.jpg",
     "photos/escon-IMG_7364.jpg",
     "photos/escon-IMG_7369.jpg",
-    "photos/escon-IMG_7365.jpg"
+    "photos/escon-IMG_7365.jpg",
+    "photos/escon-IMG_7368.jpg"
   ],
   "goryokaku": [
     "photos/goryokaku-IMG_7255.jpg",
@@ -346,7 +365,18 @@ const PHOTOS = {
   ],
   "hirome": [
     "photos/hirome-IMG_5153.jpg",
-    "photos/hirome-IMG_5154.jpg"
+    "photos/hirome-IMG_5154.jpg",
+    "photos/hirome-line15.jpg"
+  ],
+  "kochijo": [
+    "photos/kochijo-line5.jpg"
+  ],
+  "katsurahama": [
+    "photos/katsurahama-line9.jpg",
+    "photos/katsurahama-line10.jpg"
+  ],
+  "marugamemachi": [
+    "photos/marugamemachi-line14.jpg"
   ],
   "sake-kariho": [
     "photos/sake-kariho-IMG_4445.jpg",
@@ -501,7 +531,8 @@ const PHOTOS = {
   ],
   "sakyu": [
     "photos/sakyu-IMG_6351.jpg",
-    "photos/sakyu-IMG_6347.jpg"
+    "photos/sakyu-IMG_6347.jpg",
+    "photos/sakyu-line4.jpg"
   ],
   "mizuki": [
     "photos/mizuki-IMG_6341.jpg",
@@ -631,5 +662,32 @@ const PHOTOS = {
   "beermuseum": [
     "photos/beermuseum-IMG_1407.jpg",
     "photos/beermuseum-IMG_1405.jpg"
+  ],
+  "mennosuke": [
+    "photos/mennosuke-line11.jpg",
+    "photos/mennosuke-line2.jpg",
+    "photos/mennosuke-line3.jpg",
+    "photos/mennosuke-line4.jpg",
+    "photos/mennosuke-line12.jpg"
+  ],
+  "ghibli": [
+    "photos/ghibli-line6.jpg",
+    "photos/ghibli-line1.jpg",
+    "photos/ghibli-line5.jpg"
+  ],
+  "mizugahama": [
+    "photos/mizugahama-line1.jpg"
+  ],
+  "mentai": [
+    "photos/mentai-line2.jpg"
+  ],
+  "hiyoriyama": [
+    "photos/hiyoriyama-line2.jpg"
+  ],
+  "takahama": [
+    "photos/takahama-line1.jpg"
+  ],
+  "conan": [
+    "photos/conan-line3.jpg"
   ]
 };

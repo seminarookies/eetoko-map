@@ -63,7 +63,7 @@ const Where = (() => {
     const inside = a => a.geo && lat > a.geo[0] && lat < a.geo[2] && lon > a.geo[1] && lon < a.geo[3];
     const a = AREAS.filter(a => a.ready && a.pref === pref && inside(a)).sort((p, q) => size(p) - size(q))[0];
     const island = r.muniCd === "15224" && "sado";
-    const drawn = AREAS.find(a => a.fit && a.id === (island || (["徳島", "香川"].includes(pref) && "shikoku")));
+    const drawn = AREAS.find(a => a.fit && a.id === island);
     const town = r.lv01Nm && r.lv01Nm !== "−" ? r.lv01Nm : "";
     if (drawn) {
       const [la, lo, x0, x1, x2, y0, y1, y2] = drawn.fit, p = lat - la, q = lon - lo;
@@ -73,5 +73,5 @@ const Where = (() => {
     const [s, w, n, e] = a.geo;
     return { pref, town, area: a, x: (lon - w) / (e - w) * 100, y: (n - lat) / (n - s) * 100 };
   }
-  return { fromPhoto, here, search, toMap };
+  return { PREFS, fromPhoto, here, search, toMap };
 })();

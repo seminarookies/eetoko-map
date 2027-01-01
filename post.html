@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://mwbrsgwuldzkopmzwyye.supabase.co https://nominatim.openstreetmap.org https://msearch.gsi.go.jp https://mreversegeocoder.gsi.go.jp; img-src 'self' data: https://mwbrsgwuldzkopmzwyye.supabase.co; style-src 'self' 'unsafe-inline'">
 <title>投稿画面｜ええとこマップ</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=7fbea08b">
+<link rel="stylesheet" href="style.css?v=5b317889">
 </head>
 <body class="postpage">
 <p class="proto" id="proto" hidden>おためし：投稿はこのブラウザの中だけに残り、どこにも公開されません</p>
@@ -38,7 +38,7 @@
       <span class="lb" id="lbPhoto">写真 <b>必須</b></span>
       <label class="pick" for="pFiles">📷 写真を選ぶ</label>
       <input type="file" id="pFiles" class="vh" accept="image/*" multiple aria-describedby="phHelp">
-      <small id="phHelp">4枚まで。1枚目が最初に出ます。人の顔が写っていないか、確かめてください</small>
+      <small id="phHelp">10枚まで。1枚目が最初に出ます。人の顔が写っていないか、確かめてください</small>
       <p id="phMsg" class="error" role="alert" hidden></p>
       <div class="thumbs" id="pThumbs"></div>
     </div>
@@ -63,6 +63,15 @@
       </div>
     </fieldset>
 
+    <label class="field"><span class="lb">お城・お寺・神社</span>
+      <select id="pTopic">
+        <option value="">どれでもない</option>
+        <option value="castle">🏯 お城</option>
+        <option value="temple">🙏 お寺</option>
+        <option value="shrine">⛩️ 神社</option>
+      </select>
+      <small>えらぶと、お城や、お寺・神社のページにも出ます。名前から自動で入ります</small>
+    </label>
     <div class="field opts">
       <label><input type="checkbox" id="pGoshuin"> 御朱印あり</label>
     </div>
@@ -115,12 +124,12 @@
   <p class="tomap"><button type="button" id="logout" class="fix">ログアウトする</button></p>
   </div>
 </main>
-<script src="photos.js?v=624a4de5"></script>
-<script src="spots.js?v=09684c14"></script>
+<script src="photos.js?v=e6863602"></script>
+<script src="spots.js?v=a16074e6"></script>
 <script src="config.js?v=dea8bf7a"></script>
-<script src="store.js?v=f803a50f"></script>
+<script src="store.js?v=4c903528"></script>
 <script src="zoom.js?v=03f678ac"></script>
-<script src="where.js?v=e6f771da"></script>
-<script src="post.js?v=517a4890"></script>
+<script src="where.js?v=f7ca489a"></script>
+<script src="post.js?v=92331026"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 "use strict";
 const $ = id => document.getElementById(id);
-const MAX_PHOTOS = 4, MAX_SIDE = 1280;
+const MAX_PHOTOS = 10, MAX_SIDE = 1280;
 const ready = AREAS.filter(a => a.ready);
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 let photos = [], pos = null, editing = null, busy = false, mine = [], draft = crypto.randomUUID();
@@ -77,7 +77,9 @@ function drawThumbs() {
   }));
 }
 const zoom = makeZoom($("pScroll"), $("pMap"));
-$("pArea").append(...ready.map(a => { const o = make("option", "", a.name); o.value = a.id; return o; }));
+const ORDER = [...Where.PREFS, undefined];
+$("pArea").append(...[...ready].sort((a, b) => ORDER.indexOf(a.pref) - ORDER.indexOf(b.pref)).map(a => { const o = make("option", "", a.name); o.value = a.id; return o; }));
+$("pArea").value = ready[0].id;
 const areaNow = () => ready.find(a => a.id === $("pArea").value);
 
 function drawMap(scroll) {
@@ -106,13 +108,15 @@ function drawMap(scroll) {
     zoom.reset(a.zoom);
     if (pos) zoom.center(pos.x / 100, pos.y / 100);
     else {
-      m.scrollLeft = (m.scrollWidth - m.clientWidth) * a.start;
-      m.scrollTop = (m.scrollHeight - m.clientHeight) * (a.startY ?? 0);
+      m.scrollLeft = (m.scrollWidth - m.clientWidth) * (a.start ?? .5);
+      m.scrollTop = (m.scrollHeight - m.clientHeight) * (a.startY ?? (a.start === undefined ? .5 : 0));
     }
   }
 }
 function place(x, y) {
-  pos = { x: +clamp(x, 5, 95).toFixed(1), y: +clamp(y, 14, 97).toFixed(1) };
+  const a = areaNow(), [w, h] = a.ratio.split("/"), side = a.zoom ? 3 : 5;
+  const top = a.zoom ? Math.min(14, 5700 / (780 * h / w)) : 14;
+  pos = { x: +clamp(x, side, 100 - side).toFixed(1), y: +clamp(y, top, 98).toFixed(1) };
   drawMap();
 }
 $("pMap").onclick = e => {
@@ -185,6 +189,7 @@ function clearForm() {
   photos = [];
   pos = null;
   editing = null;
+  topicSet = false;
   draft = crypto.randomUUID();
   $("formTitle").textContent = "新しい投稿";
   $("pSend").textContent = "投稿する";
@@ -197,6 +202,15 @@ function clearForm() {
   drawThumbs();
   drawMap(true);
 }
+let topicSet = false;
+$("pTopic").onchange = () => { topicSet = true; };
+function guessTopic() {
+  if (topicSet) return;
+  const n = $("pName").value.trim();
+  $("pTopic").value = /城跡?$/.test(n) ? "castle" : /(寺|不動尊|観音)$/.test(n) ? "temple"
+    : /(神社|神宮|大社|天満宮|八幡宮|東照宮)$/.test(n) ? "shrine" : "";
+}
+$("pName").addEventListener("input", guessTopic);
 
 $("pForm").onsubmit = async e => {
   e.preventDefault();
@@ -213,7 +227,7 @@ $("pForm").onsubmit = async e => {
   const isEdit = !!editing;
   const post = {
     id: editing?.id || draft,
-    area: $("pArea").value, type: type(), goshuin: $("pGoshuin").checked,
+    area: $("pArea").value, type: type(), topic: $("pTopic").value, goshuin: $("pGoshuin").checked,
     name, note: $("pNote").value.trim(), history: $("pHistory").value.trim(), link, photos: [...photos], ...pos
   };
   const label = $("pSend").textContent;
@@ -248,6 +262,8 @@ function edit(p) {
   $("pNote").value = p.note;
   $("pHistory").value = p.history || "";
   $("pLink").value = p.link || "";
+  $("pTopic").value = p.topic || "";
+  topicSet = true;
   $("pGoshuin").checked = p.goshuin;
   $("pArea").value = p.area;
   document.querySelector(`[name=type][value=${p.type}]`).checked = true;
