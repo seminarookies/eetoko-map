@@ -689,5 +689,9 @@ const PHOTOS = {
   ],
   "conan": [
     "photos/conan-line3.jpg"
+  ],
+  "daitoyo": [
+    "photos/daitoyo-IMG_3118.jpg",
+    "photos/daitoyo-IMG_3117.jpg"
   ]
 };

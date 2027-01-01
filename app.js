@@ -87,7 +87,7 @@ function spotPins(a, shown, box) {
     if (g.length === 1) return one(g[0]);
     const mid = k => g.reduce((n, s) => n + s[k], 0) / g.length;
     const type = g.every(s => s.type === "food") ? "food" : g.every(s => s.type === "place") ? "place" : "region";
-    return pin(type, mid("x"), mid("y"), `${g.length}か所`, String(g.length), () => openGroup(g));
+    return pin(type + (g.every(s => s.labelBelow) ? " below" : ""), mid("x"), mid("y"), `${g.length}か所`, String(g.length), () => openGroup(g));
   });
 }
 const shownIn = () => SPOTS.filter(s => (!area || s.area === area) && FILTERS.find(v => v.id === filter).test(s));
