@@ -114,13 +114,30 @@ const AREAS = [
   { id: "nagasaki-ken", name: "長崎県", pref: "長崎", map: "assets/nagasaki-ken-town.svg", ratio: "1600/2258", geo: [32.54, 128.55, 34.76, 130.44], zoom: true, ready: true }
 ];
 const shots = id => (PHOTOS[id] || []).map(src => ({ src }));
+const OISHII = {
+  map: "assets/oishii.svg", ratio: "1000/1300", areas: ["shimamoto", "takatsuki"],
+  at: { mitsufuji: [60, 21.9], damonde: [83.5, 28.1], hikari: [57.5, 40.4], toriasobi: [85, 46.5], ajihiro: [16.8, 58.5], kinsei: [51.2, 76.9], heiemon: [83, 84.0] },
+  rows: [
+    [[34.85562, 135.57526, 1, 58.5], [34.86963, 135.59968, 6, 46.2], [34.88327, 135.63376, 7, 36.9], [34.89186, 135.64084, 8, 30.8], [34.89863, 135.64473, 9, 19.2], [34.91046, 135.66179, 30, 2.3]],
+    [[34.83762, 135.59326, 6, 76.9], [34.85163, 135.61768, 26.5, 67.7], [34.86527, 135.65176, 33.5, 53.8], [34.87386, 135.65884, 35, 41.5], [34.88063, 135.66273, 34.5, 25.4], [34.89246, 135.67979, 47, 4.6]],
+    [[34.83510, 135.59258, 9, 93.5], [34.84987, 135.62324, 52, 81.5], [34.86439, 135.65371, 69, 66.2], [34.87209, 135.66177, 77, 59.2], [34.87757, 135.66757, 90, 49.2], [34.89145, 135.68161, 98.5, 36.9]],
+    [[34.82010, 135.60858, 33, 99.2], [34.83487, 135.63924, 70, 97.7], [34.84939, 135.66971, 85, 83.1], [34.85709, 135.67777, 90, 73.8], [34.86257, 135.68357, 97.5, 61.5], [34.87645, 135.69761, 99.5, 49.2]]
+  ]
+};
+
 const SPOTS = [
   { id: "mitsufuji", area: "shimamoto", type: "food", goshuin: false, icon: "🍜", x: 48.3, y: 68.6,
-    name: "中華蕎麦 三藤", photos: shots("mitsufuji") },
+    name: "中華蕎麦 三藤", photos: shots("mitsufuji"),
+    note: "上品なラーメン。食べていて、満足感がある。東京の本店は、ミシュランガイドの「ビブグルマン」に7年続けて選ばれたお店。ミシュランは、嘘をついていない。",
+    link: "https://tabelog.com/osaka/A2706/A270604/27151716/" },
   { id: "damonde", area: "shimamoto", type: "food", goshuin: false, icon: "🍜", x: 50.0, y: 68.0,
-    name: "メンヤダモンデ", photos: shots("damonde") },
+    name: "メンヤダモンデ", photos: shots("damonde"),
+    note: "スープのコクと、チャーシューのうまさが好きなポイント。鶏白湯のお店で、水無瀬駅を出てすぐの島本センターの中にある。",
+    link: "https://tabelog.com/osaka/A2706/A270604/27128595/" },
   { id: "hikari", area: "shimamoto", type: "food", goshuin: false, icon: "🐟", x: 47.3, y: 68.4,
-    name: "海鮮・居酒屋 ひかり", photos: shots("hikari") },
+    name: "海鮮・居酒屋 ひかり", photos: shots("hikari"),
+    note: "魚がめっちゃうまい。刺身よし。生牡蠣サイコー。焼きもよし。最後の締めは、鱧茶漬け。最高でした。お店は水無瀬駅のすぐ近く、ビルの2階。",
+    link: "https://tabelog.com/osaka/A2706/A270604/27141650/" },
   { id: "kinsei", area: "takatsuki", type: "food", goshuin: false, icon: "🍜", x: 50.8, y: 66.4,
     name: "彩色ラーメン きんせい", photos: shots("kinsei") },
   { id: "heiemon", area: "takatsuki", type: "food", goshuin: false, icon: "🍤", x: 90.6, y: 55.7,
@@ -471,7 +488,9 @@ const SPOTS = [
     name: "サントリー山崎蒸溜所", photos: shots("yamazaki"),
     history: "1923年に建設が始まった、日本で最初の本格的なモルトウイスキーの蒸溜所。島本町の山崎にある。" },
   { id: "toriasobi", area: "shimamoto", type: "food", goshuin: false, icon: "🐔", x: 48.2, y: 71.2, labelBelow: true,
-    name: "鳥あそび", photos: shots("toriasobi") },
+    name: "鳥あそび", photos: shots("toriasobi"),
+    note: "地域に必要な焼き鳥屋さん。味は確か。焼き鳥は大山鶏の炭火焼き。鳥刺しは、店長が毎日買い付ける新鮮なもの。この鳥刺しの旨さは、隠しておきたいお店です。",
+    link: "https://tabelog.com/osaka/A2706/A270604/27010192/" },
   { id: "stadium", area: "hiroshima", type: "place", goshuin: false, icon: "⚾", x: 32.3, y: 66.2, labelBelow: true,
     name: "マツダスタジアム", photos: shots("stadium"),
     history: "2009年に開場した、広島東洋カープの本拠地。正式な名前は「広島市民球場」で、写真の入口にもその名前がある。" },

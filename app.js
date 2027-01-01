@@ -6,6 +6,7 @@ const FILTERS = [
   { id: "goshuin", label: "御朱印", test: s => s.goshuin }
 ];
 const PAGES = {
+  oishii: { icon: "🍜", name: "高槻・島本 おいしいもんマップ", unit: "軒", test: s => s.type === "food" && OISHII.areas.includes(s.area) },
   castle: { icon: "🏯", name: "お城", unit: "城", test: s => s.topic === "castle", filters: [] },
   temple: { icon: "🙏", name: "お寺・神社と御朱印", unit: "か所", test: s => ["temple", "shrine"].includes(s.topic) || s.goshuin, filters: [
     { id: "all", label: "すべて", test: () => true },
@@ -60,10 +61,13 @@ function pin(cls, x, y, label, icon, onclick) {
   p.onclick = onclick;
   return p;
 }
-function grouped(list) {
-  const w = $("map").clientWidth, h = $("map").clientHeight;
+function grouped(list, box = $("map")) {
+  const w = box.clientWidth, h = box.clientHeight;
   const hit = (s, t) => {
     const dx = Math.abs(s.x - t.x) * w / 100, dy = Math.abs(s.y - t.y) * h / 100;
+    if (s.fixed && t.fixed) return false;
+    const low = s.y > t.y ? s : t;
+    if (low.fixed !== undefined && dy < 72 && dx < low.name.length * 6 + 32) return true;
     return Math.hypot(dx, dy) < 42 || (!s.labelBelow === !t.labelBelow && dx < 90 && dy < 26);
   };
   const out = [];
@@ -75,10 +79,10 @@ function grouped(list) {
   }
   return out;
 }
-function spotPins(a, shown) {
+function spotPins(a, shown, box) {
   const one = s => pin(s.type + (s.labelBelow ? " below" : ""), s.x, s.y, s.name, s.icon, () => openSpot(s));
   if (!a.zoom) return shown.map(one);
-  return grouped(shown).map(g => {
+  return grouped(shown, box).map(g => {
     if (g.length === 1) return one(g[0]);
     const mid = k => g.reduce((n, s) => n + s[k], 0) / g.length;
     const type = g.every(s => s.type === "food") ? "food" : g.every(s => s.type === "place") ? "place" : "region";
@@ -174,6 +178,36 @@ function renderSake() {
 $("byPref").onchange = e => { sakePref = e.target.value; renderSake(); };
 $("byKind").onchange = e => { sakeKind = e.target.value; renderSake(); };
 $("sakeAll").onclick = () => { sakePref = sakeKind = ""; renderSake(); $("byPref").focus(); };
+function onOishii(s) {
+  if (OISHII.at[s.id]) return OISHII.at[s.id];
+  const [south, west, north, east] = areaOf(s.area).geo;
+  const lat = north - (north - south) * s.y / 100, lng = west + (east - west) * s.x / 100;
+  let best = null;
+  const R = OISHII.rows;
+  for (let r = 0; r < R.length - 1; r++) for (let c = 0; c < R[r].length - 1; c++) {
+    const p = R[r][c], q = R[r][c + 1], t = R[r + 1][c], u = R[r + 1][c + 1];
+    for (const [A, B, C] of [[p, q, t], [q, u, t]]) {
+      const d = (B[0] - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (B[1] - A[1]);
+      const b = ((lat - A[0]) * (C[1] - A[1]) - (C[0] - A[0]) * (lng - A[1])) / d;
+      const e = ((B[0] - A[0]) * (lng - A[1]) - (lat - A[0]) * (B[1] - A[1])) / d;
+      const w = [1 - b - e, b, e].map(v => Math.max(0, v)), sum = w[0] + w[1] + w[2];
+      const mix = k => (w[0] * A[k] + w[1] * B[k] + w[2] * C[k]) / sum;
+      const off = Math.hypot(mix(0) - lat, mix(1) - lng);
+      if (!best || off < best.off) best = { off, at: [mix(2), mix(3)] };
+    }
+  }
+  return [Math.min(86, Math.max(14, best.at[0])), Math.min(98, Math.max(17, best.at[1]))];
+}
+function renderOishii() {
+  const list = listOf("oishii");
+  const img = make("img");
+  img.src = OISHII.map;
+  img.alt = "高槻と島本のイラスト地図";
+  $("oMap").style.aspectRatio = OISHII.ratio;
+  const placed = list.map(s => { const [x, y] = onOishii(s); return { ...s, x, y, labelBelow: false, fixed: !!OISHII.at[s.id] }; });
+  $("oMap").replaceChildren(img, ...spotPins({ zoom: true }, placed, $("oMap")));
+  $("oCards").replaceChildren(...list.map(s => bottle(s, areaOf(s.area).name)));
+}
 const prefNo = s => PREFS.findIndex(p => p.name === prefOf(s));
 function renderTopic(p) {
   const f = p.filters.find(v => v.id === topicFilter) || p.filters[0];
@@ -193,14 +227,15 @@ function renderTopic(p) {
 
 function render() {
   $("sake").hidden = page !== "sake";
-  $("topic").hidden = !page || page === "sake";
+  $("oishii").hidden = page !== "oishii";
+  $("topic").hidden = !page || page === "sake" || page === "oishii";
   const top = !page && !area;
   $("toPages").hidden = $("about").hidden = $("lead").hidden = !top;
   $("where").hidden = top;
   $("hero").classList.toggle("top", top);
   if (top) $("prefs").before($("filters")); else $("areaBody").before($("filters"));
   $("toPages").replaceChildren(...Object.entries(PAGES).map(([id, p]) => {
-    const b = make("button", "tosake", `${p.icon} ${p.name}　${listOf(id).length}${p.unit}`);
+    const b = make("button", id === "oishii" ? "tosake wide" : "tosake", `${p.icon} ${p.name}　${listOf(id).length}${p.unit}`);
     b.type = "button";
     b.onclick = () => go(id);
     return b;
@@ -211,6 +246,7 @@ function render() {
     $("place").textContent = `${p.icon} ${p.name}　${listOf(page).length}${p.unit}`;
     for (const id of ["count", "areas", "filters", "areaBody", "soon"]) $(id).hidden = true;
     if (page === "sake") renderSake();
+    else if (page === "oishii") renderOishii();
     else renderTopic(p);
     return;
   }
@@ -408,7 +444,7 @@ $("react").hidden = !Store;
 $("closeBtn").onclick = () => $("sheet").close();
 $("sheet").onclick = e => { if (e.target === $("sheet")) $("sheet").close(); };
 const zoom = makeZoom($("mapscroll"), $("map"), redrawPins);
-addEventListener("resize", redrawPins);
+addEventListener("resize", () => page === "oishii" ? renderOishii() : redrawPins());
 $("gClose").onclick = () => $("group").close();
 $("group").onclick = e => { if (e.target === $("group")) $("group").close(); };
 $("back").onclick = () => go("");
