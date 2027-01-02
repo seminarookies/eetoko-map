@@ -17,6 +17,7 @@ const PAGES = {
   ] },
   sake: { icon: "🍶", name: "うまい酒", unit: "本" }
 };
+const MORNING = "☀️朝ラーOK";
 const listOf = id => id === "sake" ? SAKE : SPOTS.filter(PAGES[id].test);
 const $ = id => document.getElementById(id);
 let reacts = {};
@@ -138,7 +139,7 @@ function card(s, withArea, onclick) {
   c.type = "button";
   const t = make("span", "txt");
   t.append(make("strong", "", s.name),
-    make("small", "", (withArea ? areaOf(s.area).name + "・" : "") + typeName(s) + (s.goshuin ? "・御朱印あり" : "")));
+    make("small", "", (withArea ? areaOf(s.area).name + "・" : "") + typeName(s) + (s.goshuin ? "・御朱印あり" : "") + (s.morning ? `・${MORNING}` : "")));
   c.append(make("span", "ic", s.icon), t);
   if (Store) c.append(make("span", "num", `♥ ${react(s).likes}　💬 ${react(s).comments}`));
   c.onclick = onclick;
@@ -213,7 +214,7 @@ function renderOishii() {
   $("oMap").style.aspectRatio = OISHII.ratio;
   const placed = list.map(s => { const [x, y] = onOishii(s); return { ...s, x, y, labelBelow: false, fixed: !!OISHII.at[s.id] }; });
   $("oMap").replaceChildren(img, ...spotPins({ zoom: true }, placed, $("oMap")));
-  $("oCards").replaceChildren(...list.map(s => bottle(s, areaOf(s.area).name)));
+  $("oCards").replaceChildren(...list.map(s => bottle(s, areaOf(s.area).name + (s.morning ? `・${MORNING}` : ""))));
 }
 const prefNo = s => PREFS.findIndex(p => p.name === prefOf(s));
 function renderTopic(p) {
@@ -231,7 +232,7 @@ function renderTopic(p) {
   $("tAbout").hidden = !seals;
   const front = s => seals && s.seal ? { ...s, photos: [...s.photos].sort((p, q) => q.src.includes(s.seal) - p.src.includes(s.seal)) } : s;
   $("tCards").replaceChildren(...list.map(front).map(s => bottle(s, [
-    prefOf(s), { temple: "お寺", shrine: "神社" }[s.topic], s.no100 && `日本100名城 ${s.no100}番`, s.goshuin && "📖御朱印"
+    prefOf(s), { temple: "お寺", shrine: "神社" }[s.topic], s.no100 && `日本100名城 ${s.no100}番`, s.goshuin && "📖御朱印", s.morning && MORNING
   ].filter(Boolean).join("・"))));
 }
 
@@ -334,7 +335,8 @@ function openSpot(s) {
   $("sBadges").replaceChildren(make("span", s.type, typeName(s)),
     ...(s.maker ? [make("span", "maker", s.maker)] : []),
     ...(s.no100 ? [make("span", "maker", `日本100名城 ${s.no100}番`)] : []),
-    ...(s.goshuin ? [make("span", "goshuin", "御朱印あり")] : []));
+    ...(s.goshuin ? [make("span", "goshuin", "御朱印あり")] : []),
+    ...(s.morning ? [make("span", "morning", MORNING)] : []));
   $("sPhotos").replaceChildren(...s.photos.map((p, i) => {
     if (p.src) { // 投稿された本物の写真
       const img = make("img", "shot");

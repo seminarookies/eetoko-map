@@ -728,5 +728,9 @@ const PHOTOS = {
   ],
   "nanba": [
     "photos/nanba-IMG_3133.jpg"
+  ],
+  "gamou": [
+    "photos/gamou-line0.jpg",
+    "photos/gamou-IMG_2308.jpg"
   ]
 };
