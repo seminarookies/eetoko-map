@@ -227,7 +227,10 @@ function renderTopic(p) {
   $("tFilters").hidden = !f;
   chips($("tFilters"), p.filters, f?.id, id => { topicFilter = id; render(); });
   $("tEmpty").hidden = list.length > 0;
-  $("tCards").replaceChildren(...list.map(s => bottle(s, [
+  const seals = f?.id === "goshuin";
+  $("tAbout").hidden = !seals;
+  const front = s => seals && s.seal ? { ...s, photos: [...s.photos].sort((p, q) => q.src.includes(s.seal) - p.src.includes(s.seal)) } : s;
+  $("tCards").replaceChildren(...list.map(front).map(s => bottle(s, [
     prefOf(s), { temple: "お寺", shrine: "神社" }[s.topic], s.no100 && `日本100名城 ${s.no100}番`, s.goshuin && "📖御朱印"
   ].filter(Boolean).join("・"))));
 }

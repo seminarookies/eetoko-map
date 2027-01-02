@@ -87,7 +87,8 @@ const PHOTOS = {
   ],
   "konpira": [
     "photos/konpira-IMG_2259.jpg",
-    "photos/konpira-IMG_2261.jpg"
+    "photos/konpira-IMG_2261.jpg",
+    "photos/konpira-IMG_3125.jpg"
   ],
   "konpiraudon": [
     "photos/konpiraudon-IMG_2265.jpg"
@@ -98,7 +99,8 @@ const PHOTOS = {
     "photos/zentsuji-IMG_2273.jpg"
   ],
   "kaminarimon": [
-    "photos/kaminarimon-IMG_1555.jpg"
+    "photos/kaminarimon-IMG_1555.jpg",
+    "photos/kaminarimon-IMG_3128.jpg"
   ],
   "takeshita": [
     "photos/takeshita-IMG_1576.jpg"
@@ -125,21 +127,26 @@ const PHOTOS = {
   "wakayama": [
     "photos/wakayama-IMG_0844.jpg",
     "photos/wakayama-IMG_0842.jpg",
-    "photos/wakayama-IMG_0843.jpg"
+    "photos/wakayama-IMG_0843.jpg",
+    "photos/wakayama-IMG_0852.jpg"
   ],
   "ohatsu": [
     "photos/ohatsu-IMG_0862.jpg",
-    "photos/ohatsu-IMG_0860.jpg"
+    "photos/ohatsu-IMG_0860.jpg",
+    "photos/ohatsu-IMG_3136.jpg"
   ],
   "shitennoji": [
     "photos/shitennoji-IMG_0919.jpg",
     "photos/shitennoji-IMG_0920.jpg",
-    "photos/shitennoji-IMG_0922.jpg"
+    "photos/shitennoji-IMG_0922.jpg",
+    "photos/shitennoji-IMG_3135.jpg"
   ],
   "jingu": [
     "photos/jingu-IMG_0825.jpg",
     "photos/jingu-IMG_0826.jpg",
-    "photos/jingu-IMG_0490.jpg"
+    "photos/jingu-IMG_0490.jpg",
+    "photos/jingu-IMG_3138.jpg",
+    "photos/jingu-IMG_3139.jpg"
   ],
   "niigata": [
     "photos/niigata-niigata-03.jpg"
@@ -653,7 +660,8 @@ const PHOTOS = {
   "wakayamajo": [
     "photos/wakayamajo-IMG_3105.jpg",
     "photos/wakayamajo-IMG_3103.jpg",
-    "photos/wakayamajo-IMG_3104.jpg"
+    "photos/wakayamajo-IMG_3104.jpg",
+    "photos/wakayamajo-IMG_3140.jpg"
   ],
   "kushiworld": [
     "photos/kushiworld-IMG_3101.jpg",
@@ -693,5 +701,32 @@ const PHOTOS = {
   "daitoyo": [
     "photos/daitoyo-IMG_3118.jpg",
     "photos/daitoyo-IMG_3117.jpg"
+  ],
+  "mitarashi": [
+    "photos/mitarashi-IMG_3127.jpg"
+  ],
+  "rikyu": [
+    "photos/rikyu-IMG_3132.jpg"
+  ],
+  "tatsumi": [
+    "photos/tatsumi-IMG_3126.jpg"
+  ],
+  "honkoji": [
+    "photos/honkoji-IMG_3130.jpg",
+    "photos/honkoji-IMG_1605.jpg"
+  ],
+  "shibagaki": [
+    "photos/shibagaki-IMG_3134.jpg"
+  ],
+  "sakurajingu": [
+    "photos/sakurajingu-IMG_3131.jpg"
+  ],
+  "awashimado": [
+    "photos/awashimado-IMG_3129.jpg",
+    "photos/awashimado-IMG_1609.jpg",
+    "photos/awashimado-IMG_1608.jpg"
+  ],
+  "nanba": [
+    "photos/nanba-IMG_3133.jpg"
   ]
 };
